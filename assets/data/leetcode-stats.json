@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-01T03:07:15.337Z",
+  "generatedAt": "2026-12-02T03:30:26.960Z",
   "user": "kwlew",
   "solved": {
     "all": 46,
-    "easy": 34,
-    "medium": 10,
+    "easy": 33,
+    "medium": 11,
     "hard": 2
   },
   "total": {
-    "all": 4128,
-    "easy": 979,
-    "medium": 2154,
-    "hard": 995
+    "all": 4129,
+    "easy": 978,
+    "medium": 2155,
+    "hard": 996
   },
-  "ranking": 2981383,
+  "ranking": 2982589,
   "activeDays": 5,
   "languages": [
     {
