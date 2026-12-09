@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-07T13:02:12.542Z",
+  "generatedAt": "2026-12-09T20:59:42.171Z",
   "user": "kwlew",
   "repoCount": 16,
-  "linesAdded": 167701,
-  "linesDeleted": 26900,
+  "linesAdded": 168829,
+  "linesDeleted": 28828,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 23462,
-      "deleted": 10171
+      "added": 24363,
+      "deleted": 12000
     },
     {
       "name": "Haven",
@@ -32,8 +32,8 @@
     },
     {
       "name": "PIDEasy-Improved",
-      "added": 3742,
-      "deleted": 1260
+      "added": 3969,
+      "deleted": 1359
     },
     {
       "name": "kCombatLog",
@@ -92,24 +92,24 @@
       "bytes": 674458
     },
     {
-      "name": "JavaScript",
-      "bytes": 317357
-    },
-    {
       "name": "TypeScript",
       "bytes": 302972
     },
     {
+      "name": "JavaScript",
+      "bytes": 299339
+    },
+    {
       "name": "C++",
-      "bytes": 128700
+      "bytes": 133831
     },
     {
       "name": "HTML",
-      "bytes": 112826
+      "bytes": 106280
     },
     {
       "name": "CSS",
-      "bytes": 83232
+      "bytes": 75388
     },
     {
       "name": "Python",
