@@ -29,7 +29,11 @@
         headers: { Accept: "application/json" },
         signal: controller.signal
       });
-      if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+      if (!response.ok) {
+        const error = new Error(`${url} returned ${response.status}`);
+        error.status = response.status;
+        throw error;
+      }
       return await response.json();
     } finally {
       clearTimeout(timeout);
@@ -61,7 +65,7 @@
 
       getJSON(`https://api.github.com/repos/${repo}/releases/latest`)
         .then(data => fill(root, "release", data.tag_name || "none", data.html_url))
-        .catch(() => fill(root, "release", "none yet", null));
+        .catch(error => fill(root, "release", error.status === 404 ? "none yet" : "n/a", null));
     }
 
     if (slug) {

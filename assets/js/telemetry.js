@@ -1,6 +1,6 @@
-// Landing page instruments: live data channels, odometer readouts, the
-// contribution heatmap, the API console, the record timeline and a few small
-// page behaviours (clock, scroll progress, reveal, copy button).
+// Landing page instruments: live data channels, the contribution heatmap,
+// the record timeline and a few small page behaviours (clock, scroll
+// progress, copy button).
 //
 // Values reach the page through data-bind="path" attributes; each source
 // calls setValue(path, value) and setState(channel, state). Elements with
@@ -12,9 +12,7 @@
   const STARSOWN_POLL = 12000;
   const CONTRIB_URL = "https://github-contributions-api.jogruber.de/v4/kwlew?y=last";
   const EVENTS_URL = "https://api.github.com/users/kwlew/events/public?per_page=100";
-  const CODEFORCES_URL = "https://codeforces.com/api/user.info?handles=kwlew";
   const GITHUB_STATS_URL = "/assets/data/github-stats.json";
-  const LEETCODE_STATS_URL = "/assets/data/leetcode-stats.json";
   const HOUR = 60 * 60 * 1000;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,35 +73,6 @@
     return { data, savedAt: Date.now() };
   }
 
-  // ===== VISIBILITY =====
-  const visibleCallbacks = new WeakMap();
-  const visibilityObserver = "IntersectionObserver" in window
-    ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const callbacks = visibleCallbacks.get(entry.target) || [];
-          visibleCallbacks.delete(entry.target);
-          visibilityObserver.unobserve(entry.target);
-          callbacks.forEach(fn => fn());
-        }
-      }, { threshold: 0.15 })
-    : null;
-
-  // Run fn once the element first scrolls into view.
-  function onVisible(element, fn) {
-    if (!visibilityObserver) {
-      fn();
-      return;
-    }
-    const callbacks = visibleCallbacks.get(element);
-    if (callbacks) {
-      callbacks.push(fn);
-    } else {
-      visibleCallbacks.set(element, [fn]);
-      visibilityObserver.observe(element);
-    }
-  }
-
   // ===== BINDINGS =====
   const bound = new Map();
   document.querySelectorAll("[data-bind]").forEach(element => {
@@ -114,11 +83,7 @@
 
   function setValue(path, value) {
     for (const element of bound.get(path) || []) {
-      if (typeof value === "number" && element.hasAttribute("data-odo")) {
-        odometer(element, value);
-      } else {
-        element.textContent = typeof value === "number" ? numberFormat.format(value) : value;
-      }
+      element.textContent = typeof value === "number" ? numberFormat.format(value) : value;
     }
   }
 
@@ -167,103 +132,6 @@
     });
   }
 
-  // ===== ODOMETER =====
-  // Each digit is a column of 0-9 slid into place, so a changing value rolls
-  // rather than flickers. Digits stay at 0 until the readout is first seen,
-  // which doubles as the count-up on arrival.
-  function buildOdometer(element, text) {
-    const layout = text.replace(/\d/g, "0");
-    let odo = element.querySelector(".odo");
-    if (odo && odo.dataset.layout === layout) return odo;
-
-    odo = document.createElement("span");
-    odo.className = "odo";
-    odo.dataset.layout = layout;
-    odo.setAttribute("aria-hidden", "true");
-
-    for (const char of text) {
-      if (/\d/.test(char)) {
-        const digit = document.createElement("span");
-        const column = document.createElement("span");
-        digit.className = "odo-d";
-        column.className = "odo-col";
-        for (let n = 0; n <= 9; n++) {
-          const cell = document.createElement("span");
-          cell.textContent = String(n);
-          column.append(cell);
-        }
-        digit.append(column);
-        odo.append(digit);
-      } else {
-        const separator = document.createElement("span");
-        separator.className = "odo-sep";
-        separator.textContent = char;
-        odo.append(separator);
-      }
-    }
-
-    const label = document.createElement("span");
-    label.className = "visually-hidden";
-    element.replaceChildren(label, odo);
-    void odo.offsetWidth;
-    return odo;
-  }
-
-  function applyDigits(element, text) {
-    const odo = buildOdometer(element, text);
-    const digits = text.replace(/\D/g, "");
-    odo.querySelectorAll(".odo-col").forEach((column, index) => {
-      column.style.transform = `translateY(${-Number(digits[index])}em)`;
-    });
-    element.querySelector(".visually-hidden").textContent = text;
-  }
-
-  function odometer(element, value) {
-    const text = numberFormat.format(value);
-    if (reduceMotion) {
-      element.textContent = text;
-      return;
-    }
-
-    if (element.dataset.seen) {
-      applyDigits(element, text);
-      return;
-    }
-
-    buildOdometer(element, text);
-    element.querySelector(".visually-hidden").textContent = text;
-    element.dataset.pending = text;
-    if (!element.dataset.waiting) {
-      element.dataset.waiting = "1";
-      onVisible(element, () => {
-        element.dataset.seen = "1";
-        applyDigits(element, element.dataset.pending);
-      });
-    }
-  }
-
-  // Plain count-up for the static hero figures.
-  function countUp(element, target, duration = 1100) {
-    const start = performance.now();
-    function step(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(2, -10 * t);
-      element.textContent = numberFormat.format(Math.round(target * (t === 1 ? 1 : eased)));
-      if (t < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function initCountUps() {
-    if (reduceMotion) return;
-    document.querySelectorAll("[data-count]").forEach(element => {
-      const target = Number(element.textContent);
-      if (!Number.isFinite(target)) return;
-      element.textContent = "0";
-      onVisible(element, () => countUp(element, target));
-    });
-  }
-
   // ===== PAGE CHROME =====
   function initClock() {
     const clock = document.getElementById("clock");
@@ -298,22 +166,6 @@
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue, { passive: true });
     update();
-  }
-
-  function initReveal() {
-    const items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || reduceMotion) {
-      items.forEach(element => element.classList.add("is-in"));
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-in");
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-    items.forEach(element => observer.observe(element));
   }
 
   function initCopy() {
@@ -402,10 +254,9 @@
 
   async function loadStarsown() {
     try {
-      const response = await fetchJSON(`${API_BASE}/stats`);
-      renderStarsown(response.data);
+      const { data } = await fetchJSON(`${API_BASE}/stats`);
+      renderStarsown(data);
       setState("starsown", "live");
-      apiConsole.feed("/stats", response);
     } catch (_) {
       setState("starsown", "error");
     }
@@ -490,7 +341,6 @@
     if (wrap) wrap.setAttribute("aria-label", `Contribution heatmap: ${numberFormat.format(total)} contributions in the past year`);
     // On narrow screens the well scrolls; start at the most recent weeks.
     if (wrap) wrap.scrollLeft = wrap.scrollWidth;
-    if (!reduceMotion) onVisible(heatmap, () => heatmap.classList.add("cascade"));
   }
 
   async function loadContributions() {
@@ -589,59 +439,7 @@
     loadEvents();
   }
 
-  // ===== LINES OF CODE + LANGUAGES (daily JSON from the stats workflow) =====
-  const LANGUAGE_COLORS = {
-    Java: "--label-orange",
-    Lua: "--label-blue",
-    JavaScript: "--label-gold",
-    "C++": "--label-pink",
-    HTML: "--label-red",
-    CSS: "--label-purple",
-    Python: "--label-cyan",
-    "C#": "--label-green",
-    C: "--label-silver"
-  };
-
-  function renderLanguages(languages) {
-    const section = document.getElementById("languages");
-    const bar = document.getElementById("langbar");
-    const legend = document.getElementById("lang-legend");
-    const totalLabel = document.getElementById("lang-total");
-    if (!section || !bar || !legend || !languages.length) return;
-
-    const total = languages.reduce((sum, language) => sum + language.bytes, 0);
-    const top = languages.slice(0, 6);
-    const rest = languages.slice(6).reduce((sum, language) => sum + language.bytes, 0);
-    if (rest > 0) top.push({ name: "Other", bytes: rest });
-
-    const percent = bytes => `${((bytes / total) * 100).toFixed(1)}%`;
-    const colour = name => `var(${LANGUAGE_COLORS[name] || "--label-gray"})`;
-
-    bar.replaceChildren(...top.map((language, index) => {
-      const segment = document.createElement("span");
-      segment.style.setProperty("--w", String(language.bytes));
-      segment.style.setProperty("--lc", colour(language.name));
-      segment.style.setProperty("--k", String(index));
-      segment.title = `${language.name} ${percent(language.bytes)}`;
-      return segment;
-    }));
-    bar.setAttribute("aria-label", top.map(language => `${language.name} ${percent(language.bytes)}`).join(", "));
-
-    legend.replaceChildren(...top.map(language => {
-      const item = document.createElement("li");
-      const swatch = document.createElement("i");
-      const share = document.createElement("b");
-      swatch.style.setProperty("--lc", colour(language.name));
-      share.textContent = percent(language.bytes);
-      item.append(swatch, language.name, share);
-      return item;
-    }));
-
-    if (totalLabel) totalLabel.textContent = `${(total / 1e6).toFixed(2)} MB of source`;
-    section.hidden = false;
-    if (!reduceMotion) onVisible(bar, () => bar.classList.add("cascade"));
-  }
-
+  // ===== LINES OF CODE (daily JSON from the stats workflow) =====
   async function loadGithubStats() {
     try {
       const { data } = await fetchJSON(GITHUB_STATS_URL);
@@ -659,142 +457,14 @@
         }));
       }
 
-      renderLanguages(Array.isArray(data.languages) ? data.languages : []);
-
       const stamp = document.getElementById("stats-date");
       if (stamp && data.generatedAt) {
         stamp.textContent = `Stats updated ${dayFormat.format(new Date(data.generatedAt))}`;
       }
     } catch (_) {
-      setValue("loc.added", "--");
-    }
-  }
-
-  // ===== CODEFORCES =====
-  // Tier slug from the rating, matching codeforces.com's colour bands.
-  function cfTier(rating) {
-    const value = Number(rating);
-    if (!value) return null;
-    if (value < 1200) return "newbie";
-    if (value < 1400) return "pupil";
-    if (value < 1600) return "specialist";
-    if (value < 1900) return "expert";
-    if (value < 2100) return "cm";
-    if (value < 2400) return "master";
-    if (value < 3000) return "gm";
-    return "lgm";
-  }
-
-  function setCfTier(selector, rating) {
-    const tier = cfTier(rating);
-    document.querySelectorAll(`#live-cf ${selector}`).forEach(element => {
-      if (tier) element.dataset.cfTier = tier;
-      else delete element.dataset.cfTier;
-    });
-  }
-
-  async function loadCodeforces() {
-    try {
-      const { data, savedAt } = await cachedJSON(CODEFORCES_URL, "kw:codeforces", 6 * HOUR,
-        body => body && body.status === "OK" && Array.isArray(body.result) && body.result.length > 0);
-      const user = data.result[0];
-      setValue("cf.rating", Number(user.rating) || 0);
-      setValue("cf.maxRating", Number(user.maxRating) || 0);
-      setValue("cf.rank", user.rank || "unrated");
-      setCfTier('[data-bind="cf.rating"]', user.rating);
-      setCfTier('[data-bind="cf.rank"]', user.rating);
-      setCfTier('[data-bind="cf.maxRating"]', user.maxRating);
-      setState("codeforces", "live", savedAt);
-    } catch (_) {
-      setState("codeforces", "error");
-    }
-  }
-
-  // ===== LEETCODE (snapshot from the leetcode-stats workflow) =====
-  // LeetCode's GraphQL API sends no CORS headers, so the workflow queries it
-  // every 6 hours and the page reads the committed JSON.
-  const DIFFICULTIES = ["easy", "medium", "hard"];
-
-  function renderLeetcodeBar(solved) {
-    const bar = document.getElementById("lc-bar");
-    if (!bar) return;
-    const parts = DIFFICULTIES.filter(level => solved[level] > 0);
-    bar.replaceChildren(...parts.map((level, index) => {
-      const segment = document.createElement("span");
-      segment.className = level;
-      segment.style.setProperty("--w", String(solved[level]));
-      segment.style.setProperty("--k", String(index));
-      return segment;
-    }));
-    bar.setAttribute("aria-label", DIFFICULTIES.map(level => `${solved[level] || 0} ${level}`).join(", "));
-    if (!reduceMotion) onVisible(bar, () => bar.classList.add("cascade"));
-  }
-
-  function renderLeetcodeFeed(recent) {
-    const feed = document.getElementById("lc-feed");
-    if (!feed) return;
-    if (!recent.length) {
-      feed.replaceChildren(feedMessage("No accepted submissions yet."));
-      return;
-    }
-    feed.replaceChildren(...recent.slice(0, 6).map(problem => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = `https://leetcode.com/problems/${encodeURIComponent(problem.slug)}/`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-      const title = document.createElement("span");
-      title.className = "title";
-      title.textContent = problem.title;
-
-      const level = String(problem.difficulty || "").toLowerCase();
-      const difficulty = document.createElement("span");
-      difficulty.className = `diff ${DIFFICULTIES.includes(level) ? level : ""}`;
-      difficulty.textContent = level || "?";
-
-      const age = document.createElement("span");
-      age.className = "age";
-      age.dataset.rel = "";
-      age.dataset.ts = String(Date.parse(problem.solvedAt));
-
-      link.append(title, difficulty, age);
-      item.append(link);
-      return item;
-    }));
-    tickAges();
-  }
-
-  async function loadLeetcode() {
-    try {
-      const { data } = await fetchJSON(LEETCODE_STATS_URL);
-      const solved = data.solved || {};
-      const total = data.total || {};
-      if (typeof solved.all !== "number") throw new TypeError("Unexpected LeetCode snapshot");
-
-      setValue("lc.solved", solved.all);
-      setValue("lc.total", Number(total.all) || 0);
-      for (const level of DIFFICULTIES) {
-        const name = level[0].toUpperCase() + level.slice(1);
-        setValue(`lc.${level}`, Number(solved[level]) || 0);
-        setValue(`lc.total${name}`, Number(total[level]) || 0);
-      }
-      setValue("lc.languages", (data.languages || []).slice(0, 3)
-        .map(language => `${language.name} ${language.solved}`).join(", ") || "--");
-
-      const contest = document.getElementById("lc-contest");
-      if (contest && data.contest) {
-        setValue("lc.rating", Number(data.contest.rating) || 0);
-        const top = Number(data.contest.topPercentage);
-        setValue("lc.top", Number.isFinite(top) && top > 0 ? `${top.toFixed(1)}%` : "--");
-        contest.hidden = false;
-      }
-
-      renderLeetcodeBar(solved);
-      renderLeetcodeFeed(Array.isArray(data.recent) ? data.recent : []);
-      setState("leetcode", "live", Date.parse(data.generatedAt) || Date.now());
-    } catch (_) {
-      setState("leetcode", "error");
+      setValue("loc.added", "n/a");
+      const stamp = document.getElementById("stats-date");
+      if (stamp) stamp.textContent = "Stats unavailable";
     }
   }
 
@@ -802,6 +472,10 @@
   window.addEventListener("kw:modrinth", event => {
     if (!event.detail) {
       setState("modrinth", "error");
+      // The error message and its retry button live in the project list,
+      // which sits inside the Details disclosure: open it so they show.
+      const more = document.getElementById("live-more");
+      if (more) more.open = true;
       return;
     }
     const { projects, totalDownloads, savedAt } = event.detail;
@@ -846,200 +520,8 @@
     block.hidden = false;
 
     const fill = bar.querySelector("span");
-    if (reduceMotion) {
-      fill.style.setProperty("--p", String(progress));
-    } else {
-      onVisible(bar, () => fill.style.setProperty("--p", String(progress)));
-    }
+    fill.style.setProperty("--p", String(progress));
   }
-
-  // ===== API CONSOLE =====
-  const apiConsole = (function () {
-    const tabs = Array.from(document.querySelectorAll(".api-tab"));
-    const url = document.getElementById("api-url");
-    const request = document.getElementById("api-req");
-    const status = document.getElementById("api-status");
-    const body = document.getElementById("api-body");
-    const endpoints = document.getElementById("api-endpoints");
-    if (!tabs.length || !url || !status || !body) return { feed() {}, retry() {} };
-
-    let current = "/stats";
-    let activated = false;
-    let requestId = 0;
-    const previous = new Map();
-
-    function flatten(value, prefix = "", out = new Map()) {
-      if (value && typeof value === "object") {
-        for (const [key, child] of Object.entries(value)) flatten(child, `${prefix}.${key}`, out);
-      } else {
-        out.set(prefix, value);
-      }
-      return out;
-    }
-
-    // Pretty-print JSON as DOM nodes (never innerHTML from the response),
-    // flashing any value that changed since the previous response.
-    function renderJSON(data, endpoint) {
-      const before = previous.get(endpoint);
-      const after = flatten(data);
-      previous.set(endpoint, after);
-      const fragment = document.createDocumentFragment();
-      const text = value => fragment.append(document.createTextNode(value));
-
-      function span(className, value, path) {
-        const element = document.createElement("span");
-        element.className = className;
-        element.textContent = value;
-        if (before && before.has(path) && before.get(path) !== after.get(path) && !reduceMotion) {
-          element.classList.add("j-flash");
-        }
-        fragment.append(element);
-      }
-
-      function walk(value, indent, path) {
-        if (value && typeof value === "object") {
-          const isArray = Array.isArray(value);
-          const entries = Object.entries(value);
-          text(isArray ? "[" : "{");
-          entries.forEach(([key, child], index) => {
-            text(`\n${"  ".repeat(indent + 1)}`);
-            if (!isArray) {
-              span("j-key", JSON.stringify(key), null);
-              text(": ");
-            }
-            walk(child, indent + 1, `${path}.${key}`);
-            if (index < entries.length - 1) text(",");
-          });
-          text(`${entries.length ? `\n${"  ".repeat(indent)}` : ""}${isArray ? "]" : "}"}`);
-        } else if (typeof value === "string") {
-          span("j-str", JSON.stringify(value), path);
-        } else {
-          span("j-num", String(value), path);
-        }
-      }
-
-      walk(data, 0, "");
-      body.replaceChildren(fragment);
-    }
-
-    function showStatus(ok, code, ms) {
-      const badge = document.createElement("span");
-      badge.className = ok ? "ok" : "bad";
-      badge.textContent = ok ? `${code} OK` : String(code || "ERR");
-      const time = new Date().toLocaleTimeString("en-GB", { hour12: false });
-      status.replaceChildren(badge, document.createTextNode(ms != null ? ` · ${ms} ms · ${time}` : ` · ${time}`));
-    }
-
-    function typeUrl(target) {
-      return new Promise(resolve => {
-        if (reduceMotion) {
-          url.textContent = target;
-          resolve();
-          return;
-        }
-        request.classList.add("typing");
-        const start = performance.now();
-        const duration = 320;
-        function step(now) {
-          const t = Math.min(1, (now - start) / duration);
-          url.textContent = target.slice(0, Math.max(1, Math.round(target.length * t)));
-          if (t < 1) {
-            requestAnimationFrame(step);
-          } else {
-            request.classList.remove("typing");
-            resolve();
-          }
-        }
-        requestAnimationFrame(step);
-      });
-    }
-
-    async function send(endpoint) {
-      activated = true;
-      current = endpoint;
-      const id = ++requestId;
-      body.classList.add("pending");
-      status.textContent = "sending…";
-      await typeUrl(`${API_BASE}${endpoint}`);
-
-      try {
-        const response = await fetchJSON(`${API_BASE}${endpoint}`);
-        if (id !== requestId) return;
-        renderJSON(response.data, endpoint);
-        showStatus(true, response.status, response.ms);
-        setState("api", "live");
-      } catch (error) {
-        if (id !== requestId) return;
-        showStatus(false, error.status, error.ms);
-        body.textContent = "Request failed. The API may be unreachable from this network.";
-        setState("api", "error");
-      } finally {
-        if (id === requestId) body.classList.remove("pending");
-      }
-    }
-
-    function select(tab, focus) {
-      tabs.forEach(other => {
-        const on = other === tab;
-        other.setAttribute("aria-selected", String(on));
-        other.tabIndex = on ? 0 : -1;
-      });
-      body.setAttribute("aria-labelledby", tab.id);
-      if (focus) tab.focus();
-      send(tab.dataset.endpoint);
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => select(tab, false));
-      tab.addEventListener("keydown", event => {
-        const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
-        if (!(event.key in moves)) return;
-        event.preventDefault();
-        select(tabs[(moves[event.key] + tabs.length) % tabs.length], true);
-      });
-    });
-
-    // The root endpoint documents itself; list its read-only routes, leaving
-    // out the heartbeat ones (POST, or anything taking a player id).
-    async function loadEndpoints() {
-      if (!endpoints) return;
-      try {
-        const { data } = await fetchJSON(`${API_BASE}/`);
-        const rows = Object.entries(data.endpoints || {})
-          .filter(([route]) => route.startsWith("GET ") && !route.includes("id="));
-        endpoints.replaceChildren(...rows.flatMap(([route, description]) => {
-          const term = document.createElement("dt");
-          const detail = document.createElement("dd");
-          term.textContent = route;
-          detail.textContent = description;
-          return [term, detail];
-        }));
-      } catch (_) {
-        endpoints.remove();
-      }
-    }
-
-    const panel = document.getElementById("live-api");
-    if (panel) {
-      onVisible(panel, () => {
-        if (!activated) send(current);
-        loadEndpoints();
-      });
-    }
-
-    return {
-      // Reuse the Starsown poll's /stats response instead of a second request.
-      feed(endpoint, response) {
-        if (!activated || endpoint !== current || body.classList.contains("pending")) return;
-        renderJSON(response.data, endpoint);
-        showStatus(true, response.status, response.ms);
-        setState("api", "live");
-      },
-      retry() {
-        send(current);
-      }
-    };
-  })();
 
   // ===== RECORD =====
   const BADGE_ORDER = ["world", "national", "gold", "silver", "bronze", "phase", "lost", "participant"];
@@ -1058,7 +540,7 @@
     const { ACHIEVEMENTS, PANELS } = record;
     const summaries = PANELS.personal.summaries.flat();
 
-    // Tally and hero medal figure come straight from the record's summaries.
+    // The tally comes straight from the record's summaries.
     const tally = document.getElementById("tally");
     if (tally) {
       tally.replaceChildren(...summaries.map(summary => {
@@ -1066,18 +548,12 @@
         const count = document.createElement("b");
         const label = document.createElement("span");
         item.className = summary.kind;
-        count.textContent = String(summary.count).padStart(2, "0");
+        count.textContent = String(Number(summary.count));
         label.textContent = summary.label;
         item.append(count, label);
         return item;
       }));
     }
-
-    const medals = summaries.filter(summary => ["gold", "silver", "bronze"].includes(summary.kind));
-    const medalTotal = document.getElementById("medal-total");
-    const medalSplit = document.getElementById("medal-split");
-    if (medalTotal) medalTotal.textContent = String(medals.reduce((sum, summary) => sum + Number(summary.count), 0));
-    if (medalSplit) medalSplit.textContent = medals.map(summary => `${summary.count} ${summary.label.toLowerCase()}`).join(", ");
 
     // Timeline: one square per dated result on the personal record.
     // Upcoming events are not results yet, so they are left out.
@@ -1166,15 +642,14 @@
     columns.replaceChildren(...columnNodes);
     years.replaceChildren(...yearNodes);
     if (total) total.textContent = `${entries.length} results${undated ? `, ${undated} undated not shown` : ""}`;
-    if (!reduceMotion) onVisible(timeline, () => timeline.classList.add("is-in"));
   }
 
-  // Days until CBR 2026, counted on the Fortaleza calendar.
+  // Days until RoboCup 2027 (Nuremberg, Jun 15 to 21), counted on the Fortaleza calendar.
   function initCountdown() {
-    const element = document.getElementById("cbr-countdown");
+    const element = document.getElementById("next-countdown");
     if (!element) return;
-    const start = Date.UTC(2026, 10, 25);
-    const end = Date.UTC(2026, 10, 29);
+    const start = Date.UTC(2027, 5, 15);
+    const end = Date.UTC(2027, 5, 21);
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza" }).format(new Date());
     const [y, m, d] = today.split("-").map(Number);
     const now = Date.UTC(y, m - 1, d);
@@ -1193,13 +668,20 @@
     }
   }
 
+  // The heatmap is rendered while Details is closed, so it has no width yet to
+  // scroll: start at the most recent weeks whenever the disclosure opens.
+  const liveMore = document.getElementById("live-more");
+  if (liveMore) {
+    liveMore.addEventListener("toggle", () => {
+      const wrap = document.getElementById("heatmap-wrap");
+      if (liveMore.open && wrap) wrap.scrollLeft = wrap.scrollWidth;
+    });
+  }
+
   // ===== RETRY =====
   const retries = {
     starsown: loadStarsown,
-    github: loadGithub,
-    codeforces: loadCodeforces,
-    leetcode: loadLeetcode,
-    api: () => apiConsole.retry()
+    github: loadGithub
   };
 
   document.querySelectorAll("[data-retry]").forEach(button => {
@@ -1213,10 +695,8 @@
 
   // ===== INIT =====
   initRecord();
-  initCountUps();
   initClock();
   initScrollProgress();
-  initReveal();
   initCopy();
   initCountdown();
 
@@ -1225,8 +705,6 @@
   scheduleStarsown();
   loadGithub();
   loadGithubStats();
-  loadCodeforces();
-  loadLeetcode();
 
   // Pause polling in background tabs and refresh immediately on return.
   document.addEventListener("visibilitychange", () => {

@@ -13,7 +13,7 @@
   const statusElement = document.getElementById("modrinth-status");
 
   // The downloads total is optional: the landing page shows it through
-  // telemetry.js (odometer), which listens for the kw:modrinth event below.
+  // telemetry.js, which listens for the kw:modrinth event below.
   if (!projectCountElement || !projectsElement || !statusElement) return;
 
   function announce(detail) {

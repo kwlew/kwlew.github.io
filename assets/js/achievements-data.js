@@ -65,8 +65,8 @@ window.KW_RECORD = (function () {
       fullname: 'Olimpíada Brasileira de Ciência, Inovação e Tecnologia',
       subtitle: '2 results',
       results: [
-        { year: '2025', badge: 'phase',       text: '4th Phase' },
-        { year: '2026', badge: 'participant', text: 'Ongoing (3rd Phase)' }
+        { year: '2025', badge: 'phase',       text: '4th phase' },
+        { year: '2026', badge: 'participant', text: 'Ongoing (3rd phase)' }
       ]
     },
     oci: {
@@ -85,27 +85,30 @@ window.KW_RECORD = (function () {
       results: [
         { group: '2026', place: 'Incheon, Korea 🇰🇷' },
         { label: 'Outstanding Innovation Award', badge: 'world', text: 'Winner' },
-        { label: 'Community Award',              badge: 'world', text: '1st Place' },
-        { label: 'Overall',                      badge: 'phase', text: '6th Place' },
-        { label: 'Documents',                    badge: 'phase', text: '4th Place' },
-        { label: 'Super Teams',                  badge: 'phase', text: '5th Place' },
-        { label: 'Technical Challenge',          badge: 'phase', text: '6th Place' }
+        { label: 'Community Award',              badge: 'world', text: '1st place' },
+        { label: 'Overall',                      badge: 'phase', text: '6th place' },
+        { label: 'Documents',                    badge: 'phase', text: '4th place' },
+        { label: 'Super Teams',                  badge: 'phase', text: '5th place' },
+        { label: 'Technical Challenge',          badge: 'phase', text: '6th place' }
       ]
     },
     cbr: {
       acronym: 'CBR',
       fullname: 'Competição Brasileira de Robótica',
-      subtitle: '5 results · 2025 to 2026',
+      subtitle: '8 results · 2025 to 2026',
       wide: true,
+      note: '2026: won all 5 rounds of the main competition',
       results: [
         { group: '2025', place: 'Vitória, ES' },
-        { label: 'Overall',               badge: 'national', text: '1st Place' },
-        { label: 'Super Teams',           badge: 'gold',     text: '1st Place' },
-        { label: 'Technical Challenge',   badge: 'gold',     text: '1st Place' },
-        { label: 'Team Description Paper', badge: 'gold',    text: '1st Place' },
-        { label: 'Video',                 badge: 'gold',     text: '1st Place' },
+        { label: 'Overall',               badge: 'national', text: '1st place' },
+        { label: 'Super Teams',           badge: 'gold',     text: '1st place' },
+        { label: 'Technical Challenge',   badge: 'gold',     text: '1st place' },
+        { label: 'Team Description Paper', badge: 'gold',    text: '1st place' },
+        { label: 'Video',                 badge: 'gold',     text: '1st place' },
         { group: '2026', place: 'João Pessoa, PB' },
-        { label: 'Defending the title this November', badge: 'participant', text: 'Upcoming' }
+        { label: 'Overall',               badge: 'national', text: '1st place' },
+        { label: 'Super Teams',           badge: 'gold',     text: '1st place' },
+        { label: 'Technical Challenge',   badge: 'gold',     text: '1st place' }
       ]
     },
     cbr2024: {
@@ -115,7 +118,7 @@ window.KW_RECORD = (function () {
       wide: true,
       note: '* Not a member during this competition',
       results: [
-        { label: 'Overall', badge: 'gold', text: '1st Place' }
+        { label: 'Overall', badge: 'gold', text: '1st place' }
       ]
     },
     fdc: {
@@ -123,7 +126,7 @@ window.KW_RECORD = (function () {
       fullname: 'Feira do Conhecimento',
       subtitle: '1 result',
       results: [
-        { year: '2025', badge: 'bronze', text: '3rd Place' }
+        { year: '2025', badge: 'bronze', text: '3rd place' }
       ]
     },
     ocq: {
@@ -131,7 +134,7 @@ window.KW_RECORD = (function () {
       fullname: 'Olimpíada Cearense de Química',
       subtitle: '1 result',
       results: [
-        { year: '2025', badge: 'phase', text: '2nd Phase' }
+        { year: '2025', badge: 'phase', text: '2nd phase' }
       ]
     },
     obi: {
@@ -139,8 +142,8 @@ window.KW_RECORD = (function () {
       fullname: 'Olimpíada Brasileira de Informática',
       subtitle: '4 results',
       results: [
-        { year: '23, 24, 25', badge: 'phase',       text: '3× 2nd Phase' },
-        { year: '2026',       badge: 'participant', text: 'Ongoing (2nd Phase)' }
+        { year: '23, 24, 25', badge: 'phase',       text: '3× 2nd phase' },
+        { year: '2026',       badge: 'participant', text: 'Ongoing (2nd phase)' }
       ]
     },
     obiTheoretical: {
@@ -148,7 +151,7 @@ window.KW_RECORD = (function () {
       fullname: 'Olimpíada Brasileira de Informática Teórica',
       subtitle: '1 result',
       results: [
-        { year: '2022', badge: 'phase', text: '3rd Phase' }
+        { year: '2022', badge: 'phase', text: '3rd phase' }
       ]
     },
     onad: {
@@ -164,7 +167,7 @@ window.KW_RECORD = (function () {
       fullname: 'Olimpíada Brasileira de Física',
       subtitle: '2 results',
       results: [
-        { badge: 'phase', text: '2× 2nd Phase' }
+        { badge: 'phase', text: '2× 2nd phase' }
       ]
     },
     ocm: {
@@ -180,7 +183,7 @@ window.KW_RECORD = (function () {
   const PANELS = {
     personal: {
       summaries: [
-        [{ kind: 'national', count: '1', label: 'National Win' }],
+        [{ kind: 'national', count: '2', label: 'National wins' }],
         [
           { kind: 'gold',   count: '4', label: 'Gold' },
           { kind: 'silver', count: '6', label: 'Silver' },
@@ -196,8 +199,8 @@ window.KW_RECORD = (function () {
     team: {
       summaries: [
         [
-          { kind: 'national', count: '2', label: 'National Wins' },
-          { kind: 'world',    count: '2', label: 'International Awards' }
+          { kind: 'national', count: '3', label: 'National wins' },
+          { kind: 'world',    count: '2', label: 'International awards' }
         ]
       ],
       cards: ['robocup', 'cbr', 'cbr2024']

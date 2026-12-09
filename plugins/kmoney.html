@@ -6,6 +6,7 @@
   <meta name="description" content="kMoney: a modern, feature-rich economy plugin for Paper 1.21+. Vault compatible, PlaceholderAPI support, money checks, and more." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/plugins/kmoney.html" />
+  <link rel="canonical" href="https://kwlew.dev/plugins/kmoney.html" />
   <meta property="og:title"            content="kMoney &bull; kwlew.dev" />
   <meta property="og:description"      content="kMoney: a modern economy plugin for Paper 1.21+. Vault compatible, PlaceholderAPI support, money checks, and more." />
   <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=34">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,6 @@
       <div class="nav">
         <a href="/#work" class="nav-item" aria-current="page">Work</a>
         <a href="/#record" class="nav-item">Record</a>
-        <a href="/#stack" class="nav-item">Stack</a>
         <a href="/#live" class="nav-item">Live</a>
         <a href="/#contact" class="nav-item">Contact</a>
       </div>
@@ -67,7 +67,7 @@
           </a>
         </div>
       </div>
-      <aside class="record-card page-readout ticks" data-repo="kwlew/kMoney" data-modrinth="kmoney" aria-label="Project readouts">
+      <aside class="record-card page-readout" data-repo="kwlew/kMoney" data-modrinth="kmoney" aria-label="Project readouts">
         <div class="scoreboard-head"><span>Live</span><span>Modrinth / GitHub</span></div>
         <div class="score-row award" data-stat-row><span>Downloads</span><b data-stat="downloads">--</b></div>
         <div class="score-row" data-stat-row><span>Latest release</span><b><a data-stat="release" target="_blank" rel="noopener noreferrer">--</a></b></div>
@@ -79,7 +79,6 @@
     <!-- ===== FEATURES ===== -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="ch-head">
-        <span class="ch-num">CH.01</span>
         <h2 class="ch-title" id="features-title">Features</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta">Vault / PlaceholderAPI</span>
@@ -119,7 +118,6 @@
     <!-- ===== COMMANDS ===== -->
     <section class="section" id="commands" aria-labelledby="commands-title">
       <div class="ch-head">
-        <span class="ch-num">CH.02</span>
         <h2 class="ch-title" id="commands-title">Commands</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta">/money, alias /balance</span>
@@ -149,19 +147,16 @@
     <!-- ===== INTEGRATIONS ===== -->
     <section class="section" id="integrations" aria-labelledby="integrations-title">
       <div class="ch-head">
-        <span class="ch-num">CH.03</span>
         <h2 class="ch-title" id="integrations-title">Integrations</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta">Works with</span>
       </div>
       <div class="page-cols">
-        <article class="page-col ticks">
-          <span class="page-col-idx">01</span>
+        <article class="page-col">
           <h3>Vault</h3>
           <p>Registers as a Vault Economy provider, so any plugin that uses the Vault API works with kMoney balances out of the box.</p>
         </article>
-        <article class="page-col ticks">
-          <span class="page-col-idx">02</span>
+        <article class="page-col">
           <h3>PlaceholderAPI</h3>
           <p><code>%kMoney_balance%</code>, <code>%kMoney_balance_formatted%</code> and <code>%kMoney_symbol%</code> for scoreboards, tab lists and chat.</p>
         </article>
@@ -171,7 +166,6 @@
     <!-- ===== UNDER THE HOOD ===== -->
     <section class="section" id="architecture" aria-labelledby="architecture-title">
       <div class="ch-head">
-        <span class="ch-num">CH.04</span>
         <h2 class="ch-title" id="architecture-title">Under the hood</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta">Java / Paper</span>
@@ -218,7 +212,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/particles.js?v=4"></script>
-  <script src="/assets/js/repo-stats.js?v=1"></script>
+  <script src="/assets/js/particles.js?v=5"></script>
+  <script src="/assets/js/repo-stats.js?v=2"></script>
 </body>
 </html>

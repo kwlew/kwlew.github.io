@@ -48,6 +48,7 @@ if (renderer) {
   let visible = true;
   let rafId = null;
   let last = null;
+  let userPaused = false;   // the Pause button; visibility and scrolling never undo it
 
   let speed = 1;
 
@@ -91,13 +92,78 @@ if (renderer) {
   }
 
   function schedule() {
-    if (rafId === null && visible && !document.hidden) rafId = requestAnimationFrame(frame);
+    if (rafId === null && visible && !document.hidden && !userPaused) rafId = requestAnimationFrame(frame);
   }
 
   function pause() {
     if (rafId !== null) cancelAnimationFrame(rafId);
     rafId = null;
     last = null;
+  }
+
+  // ===== PAUSE CONTROL =====
+  // Pausing stops the render loop outright, so simulation time, the run-time
+  // readout and the 3D orbit all stand still. The first frame after resuming
+  // starts a fresh clock (last is null), so the run continues without a jump.
+  const pauseButton = document.getElementById("sim-pause");
+  let animating = false;   // the loop and its visibility watchers have been started
+
+  function showPaused() {
+    if (!pauseButton) return;
+    pauseButton.dataset.paused = String(userPaused);
+    pauseButton.textContent = userPaused ? "Resume" : "Pause";
+  }
+
+  function setPaused(value) {
+    userPaused = value;
+    showPaused();
+    if (value) {
+      pause();
+    } else {
+      beginAnimation();
+      schedule();
+    }
+  }
+
+  if (pauseButton) {
+    pauseButton.hidden = false;
+    pauseButton.addEventListener("click", () => setPaused(!userPaused));
+  }
+
+  // Pauses the loop while the sim is offscreen or the tab is hidden. Neither
+  // can resume a sim the viewer paused: schedule() checks userPaused.
+  function watchVisibility() {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        if (visible) {
+          startViews();
+          schedule();
+        } else {
+          pause();
+        }
+      }).observe(stage);
+    } else {
+      startViews();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+      else schedule();
+    });
+  }
+
+  // Under reduced motion nothing animates until the viewer presses Resume. That
+  // starts a new run on the finished frame and shows the speed control.
+  function beginAnimation() {
+    if (animating) return;
+    animating = true;
+    if (reduceMotion) {
+      newRun(sim.run + 1);
+      if (speedGroup) speedGroup.hidden = false;
+      draw();
+    }
+    watchVisibility();
   }
 
   // The stage wraps both canvases and keeps the 2D canvas's size, so it is what
@@ -120,12 +186,16 @@ if (renderer) {
   let attempt = 0;         // bumps on every switch; a stale async switch cleans up after itself
   let warned = false;
 
+  // A stored choice wins. Without one, phones and touch screens start on 2D so
+  // three.js is only downloaded when they tap 3D; the default is never stored.
   function storedView() {
     try {
-      return localStorage.getItem(VIEW_KEY) === "2d" ? "2d" : "3d";
+      const saved = localStorage.getItem(VIEW_KEY);
+      if (saved === "2d" || saved === "3d") return saved;
     } catch (_) {
-      return "3d";
+      // Unreadable storage means no stored choice.
     }
+    return window.matchMedia("(max-width: 720px), (pointer: coarse)").matches ? "2d" : "3d";
   }
 
   function storeView(value) {
@@ -295,32 +365,17 @@ if (renderer) {
   if (reduceMotion) {
     // No animation: run one exploration to completion and draw it once. The
     // robot ends back on the start tile, so the frame shows level 1 with both
-    // level tabs at their final counts; no beams, no wobble.
+    // level tabs at their final counts; no beams, no wobble. The sim starts
+    // paused: the button reads Resume, and pressing it starts a new run.
     if (speedGroup) speedGroup.hidden = true;
     let guard = 0;
     while (sim.phase !== "COMPLETE" && guard++ < 100000) step(sim, STEP_MS / 4);
     draw();
+    userPaused = true;
+    showPaused();
   } else {
     draw();
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        if (visible) {
-          startViews();
-          schedule();
-        } else {
-          pause();
-        }
-      }).observe(stage);
-    } else {
-      startViews();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pause();
-      else schedule();
-    });
-
+    beginAnimation();
     schedule();
   }
 }

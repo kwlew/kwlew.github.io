@@ -6,6 +6,7 @@
   <meta name="description" content="Starsown: a 2D top-down survival game in the works, built in Lua with L&Ouml;VE2D. Live stats, releases and source." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/games/starsown.html" />
+  <link rel="canonical" href="https://kwlew.dev/games/starsown.html" />
   <meta property="og:title"            content="Starsown &bull; kwlew.dev" />
   <meta property="og:description"      content="Starsown: a 2D top-down survival game in the works, built in Lua with L&Ouml;VE2D. Live stats, releases and source." />
   <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=34">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,6 @@
       <div class="nav">
         <a href="/#work" class="nav-item" aria-current="page">Work</a>
         <a href="/#record" class="nav-item">Record</a>
-        <a href="/#stack" class="nav-item">Stack</a>
         <a href="/#live" class="nav-item">Live</a>
         <a href="/#contact" class="nav-item">Contact</a>
       </div>
@@ -66,7 +66,7 @@
           </a>
         </div>
       </div>
-      <aside class="record-card page-readout ticks" data-repo="kwlew/Starsown" aria-label="Project readouts">
+      <aside class="record-card page-readout" data-repo="kwlew/Starsown" aria-label="Project readouts">
         <div class="scoreboard-head"><span>Status</span><span>GitHub</span></div>
         <div class="score-row award"><span>Stage</span><b>WIP</b></div>
         <div class="score-row" data-stat-row><span>Latest release</span><b><a data-stat="release" target="_blank" rel="noopener noreferrer">--</a></b></div>
@@ -79,7 +79,6 @@
     <!-- ===== LIVE ===== -->
     <section class="section" id="live" aria-labelledby="live-title">
       <div class="ch-head">
-        <span class="ch-num">CH.01</span>
         <h2 class="ch-title" id="live-title">Live</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta" id="starsown-stats-status-text">Connecting&hellip;</span>
@@ -113,7 +112,6 @@
     <!-- ===== THE IDEA ===== -->
     <section class="section" id="idea" aria-labelledby="idea-title">
       <div class="ch-head">
-        <span class="ch-num">CH.02</span>
         <h2 class="ch-title" id="idea-title">The idea</h2>
         <span class="ch-rule" aria-hidden="true"></span>
         <span class="ch-meta">Design in progress</span>
@@ -123,7 +121,7 @@
         ideas in real builds and keep what works.
       </p>
       <div class="page-cols">
-        <article class="page-col ticks">
+        <article class="page-col">
           <span class="page-col-idx">Settled</span>
           <h3>What it is</h3>
           <ul class="page-list">
@@ -133,7 +131,7 @@
             <li>Live stats reported to my own API</li>
           </ul>
         </article>
-        <article class="page-col ticks">
+        <article class="page-col">
           <span class="page-col-idx">Open</span>
           <h3>What is still changing</h3>
           <ul class="page-list">
@@ -160,8 +158,8 @@
     </div>
   </footer>
 
-  <script src="/assets/js/particles.js?v=4"></script>
-  <script src="/assets/js/repo-stats.js?v=1"></script>
+  <script src="/assets/js/particles.js?v=5"></script>
+  <script src="/assets/js/repo-stats.js?v=2"></script>
   <script src="/assets/js/starsown-stats.js?v=1"></script>
 </body>
 </html>

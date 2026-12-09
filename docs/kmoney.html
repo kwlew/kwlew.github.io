@@ -6,6 +6,7 @@
   <meta name="description" content="kMoney documentation: commands, permissions, money checks, storage, sounds, PlaceholderAPI, and configuration reference." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/docs/kmoney.html" />
+  <link rel="canonical" href="https://kwlew.dev/docs/kmoney.html" />
   <meta property="og:title"            content="kMoney Docs &bull; kwlew.dev" />
   <meta property="og:description"      content="kMoney documentation: commands, permissions, money checks, PlaceholderAPI, and configuration reference." />
   <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=34">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,6 @@
       <div class="nav">
         <a href="/#work" class="nav-item" aria-current="page">Work</a>
         <a href="/#record" class="nav-item">Record</a>
-        <a href="/#stack" class="nav-item">Stack</a>
         <a href="/#live" class="nav-item">Live</a>
         <a href="/#contact" class="nav-item">Contact</a>
       </div>
@@ -68,24 +68,24 @@
       <nav class="doc-nav" aria-label="Contents">
         <span class="doc-nav-title">Contents</span>
         <ol>
-          <li><a href="#commands"><span>01</span>Commands</a></li>
-          <li><a href="#amounts"><span>02</span>Amount Format</a></li>
-          <li><a href="#permissions"><span>03</span>Permissions</a></li>
-          <li><a href="#checks"><span>04</span>Money Checks</a></li>
-          <li><a href="#leaderboard"><span>05</span>Leaderboard</a></li>
-          <li><a href="#storage"><span>06</span>Storage</a></li>
-          <li><a href="#sounds"><span>07</span>Sounds</a></li>
-          <li><a href="#messages"><span>08</span>Messages and Formatting</a></li>
-          <li><a href="#papi"><span>09</span>PlaceholderAPI</a></li>
-          <li><a href="#vault"><span>10</span>Vault</a></li>
-          <li><a href="#admin"><span>11</span>Admin Join Notifications</a></li>
-          <li><a href="#config"><span>12</span>Configuration Files</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#amounts">Amount Format</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#checks">Money Checks</a></li>
+          <li><a href="#leaderboard">Leaderboard</a></li>
+          <li><a href="#storage">Storage</a></li>
+          <li><a href="#sounds">Sounds</a></li>
+          <li><a href="#messages">Messages and Formatting</a></li>
+          <li><a href="#papi">PlaceholderAPI</a></li>
+          <li><a href="#vault">Vault</a></li>
+          <li><a href="#admin">Admin Join Notifications</a></li>
+          <li><a href="#config">Configuration Files</a></li>
         </ol>
       </nav>
 
       <div class="doc-main">
       <section class="doc-section" id="commands" aria-labelledby="commands-title">
-        <div class="doc-head"><span class="ch-num">01</span><h2 id="commands-title">Commands</h2></div>
+        <div class="doc-head"><h2 id="commands-title">Commands</h2></div>
         <div class="doc-body">
           <p>All subcommands are under <code>/money</code>. The root command <code>/balance</code> is an alias for <code>/money</code>.</p>
           <div class="panel">
@@ -160,7 +160,7 @@
       </section>
 
       <section class="doc-section" id="amounts" aria-labelledby="amounts-title">
-        <div class="doc-head"><span class="ch-num">02</span><h2 id="amounts-title">Amount Format</h2></div>
+        <div class="doc-head"><h2 id="amounts-title">Amount Format</h2></div>
         <div class="doc-body">
           <p>All amount arguments accept shorthand suffixes (case-insensitive). Comma-separated numbers are also accepted. The keyword <code>all</code> is supported by <code>/money remove</code> and <code>/money withdraw</code>.</p>
           <div class="panel">
@@ -186,7 +186,7 @@
       </section>
 
       <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
-        <div class="doc-head"><span class="ch-num">03</span><h2 id="permissions-title">Permissions</h2></div>
+        <div class="doc-head"><h2 id="permissions-title">Permissions</h2></div>
         <div class="doc-body">
           <div class="panel">
             <table class="cmd-table">
@@ -255,7 +255,7 @@
       </section>
 
       <section class="doc-section" id="checks" aria-labelledby="checks-title">
-        <div class="doc-head"><span class="ch-num">04</span><h2 id="checks-title">Money Checks</h2></div>
+        <div class="doc-head"><h2 id="checks-title">Money Checks</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>A money check is a physical in-game item (default: Paper) representing a fixed monetary value.</li>
@@ -269,7 +269,7 @@
       </section>
 
       <section class="doc-section" id="leaderboard" aria-labelledby="leaderboard-title">
-        <div class="doc-head"><span class="ch-num">05</span><h2 id="leaderboard-title">Leaderboard</h2></div>
+        <div class="doc-head"><h2 id="leaderboard-title">Leaderboard</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>The rich list is built asynchronously and cached in memory, so <code>/money top</code> is always instant regardless of server size.</li>
@@ -282,7 +282,7 @@
       </section>
 
       <section class="doc-section" id="storage" aria-labelledby="storage-title">
-        <div class="doc-head"><span class="ch-num">06</span><h2 id="storage-title">Storage</h2></div>
+        <div class="doc-head"><h2 id="storage-title">Storage</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>Balances are stored as individual YAML files at <code>plugins/kMoney/players/&lt;uuid&gt;.yml</code>.</li>
@@ -296,7 +296,7 @@
       </section>
 
       <section class="doc-section" id="sounds" aria-labelledby="sounds-title">
-        <div class="doc-head"><span class="ch-num">07</span><h2 id="sounds-title">Sounds</h2></div>
+        <div class="doc-head"><h2 id="sounds-title">Sounds</h2></div>
         <div class="doc-body">
           <p>Every economy action plays a configurable sound. All sounds are defined in <code>sounds.yml</code>. Each entry supports <code>enabled</code>, <code>sound</code>, <code>pitch</code> (0.1&ndash;2.0), and <code>volume</code>. The entire system can be disabled by setting <code>enabled: false</code> at the top of <code>sounds.yml</code>.</p>
           <div class="panel">
@@ -323,7 +323,7 @@
       </section>
 
       <section class="doc-section" id="messages" aria-labelledby="messages-title">
-        <div class="doc-head"><span class="ch-num">08</span><h2 id="messages-title">Messages &amp; Formatting</h2></div>
+        <div class="doc-head"><h2 id="messages-title">Messages &amp; Formatting</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>All player-facing text is defined in <code>messages.yml</code> using <a href="https://docs.advntr.dev/minimessage/format.html" target="_blank" rel="noopener noreferrer" >MiniMessage</a> format.</li>
@@ -337,7 +337,7 @@
       </section>
 
       <section class="doc-section" id="papi" aria-labelledby="papi-title">
-        <div class="doc-head"><span class="ch-num">09</span><h2 id="papi-title">PlaceholderAPI</h2></div>
+        <div class="doc-head"><h2 id="papi-title">PlaceholderAPI</h2></div>
         <div class="doc-body">
           <p>When PlaceholderAPI is installed, the following placeholders are available:</p>
           <div class="panel">
@@ -368,7 +368,7 @@
       </section>
 
       <section class="doc-section" id="vault" aria-labelledby="vault-title">
-        <div class="doc-head"><span class="ch-num">10</span><h2 id="vault-title">Vault</h2></div>
+        <div class="doc-head"><h2 id="vault-title">Vault</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>kMoney registers itself as a Vault Economy provider.</li>
@@ -379,7 +379,7 @@
       </section>
 
       <section class="doc-section" id="admin" aria-labelledby="admin-title">
-        <div class="doc-head"><span class="ch-num">11</span><h2 id="admin-title">Admin Join Notifications</h2></div>
+        <div class="doc-head"><h2 id="admin-title">Admin Join Notifications</h2></div>
         <div class="doc-body">
           <ul class="page-list">
             <li>Operators with <code>kmoney.admin</code> receive a brief status message on join.</li>
@@ -391,7 +391,7 @@
       </section>
 
       <section class="doc-section" id="config" aria-labelledby="config-title">
-        <div class="doc-head"><span class="ch-num">12</span><h2 id="config-title">Configuration Files</h2></div>
+        <div class="doc-head"><h2 id="config-title">Configuration Files</h2></div>
         <div class="doc-body">
           <p>All three files are reloaded live with <code>/money reload</code>.</p>
           <div class="panel">
@@ -437,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/particles.js?v=4"></script>
+  <script src="/assets/js/particles.js?v=5"></script>
 </body>
 </html>

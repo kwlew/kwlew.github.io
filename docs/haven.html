@@ -6,6 +6,7 @@
   <meta name="description" content="Haven plugin documentation: installation, commands, permissions, configuration, sounds, messages, PlaceholderAPI placeholders and storage." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/docs/haven.html" />
+  <link rel="canonical" href="https://kwlew.dev/docs/haven.html" />
   <meta property="og:title"            content="Haven Docs &bull; kwlew.dev" />
   <meta property="og:description"      content="Haven plugin documentation: commands, permissions, configuration and placeholders." />
   <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=34">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,6 @@
       <div class="nav">
         <a href="/#work" class="nav-item" aria-current="page">Work</a>
         <a href="/#record" class="nav-item">Record</a>
-        <a href="/#stack" class="nav-item">Stack</a>
         <a href="/#live" class="nav-item">Live</a>
         <a href="/#contact" class="nav-item">Contact</a>
       </div>
@@ -68,20 +68,20 @@
       <nav class="doc-nav" aria-label="Contents">
         <span class="doc-nav-title">Contents</span>
         <ol>
-          <li><a href="#install"><span>01</span>Install</a></li>
-          <li><a href="#commands"><span>02</span>Commands</a></li>
-          <li><a href="#permissions"><span>03</span>Permissions</a></li>
-          <li><a href="#configuration"><span>04</span>config.yml</a></li>
-          <li><a href="#sounds"><span>05</span>Sounds</a></li>
-          <li><a href="#messages"><span>06</span>messages.yml</a></li>
-          <li><a href="#placeholders"><span>07</span>PlaceholderAPI</a></li>
-          <li><a href="#storage"><span>08</span>Storage</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#configuration">config.yml</a></li>
+          <li><a href="#sounds">Sounds</a></li>
+          <li><a href="#messages">messages.yml</a></li>
+          <li><a href="#placeholders">PlaceholderAPI</a></li>
+          <li><a href="#storage">Storage</a></li>
         </ol>
       </nav>
 
       <div class="doc-main">
       <section class="doc-section" id="install" aria-labelledby="install-title">
-        <div class="doc-head"><span class="ch-num">01</span><h2 id="install-title">Install</h2></div>
+        <div class="doc-head"><h2 id="install-title">Install</h2></div>
         <div class="doc-body">
           <ol class="page-list">
             <li>Drop <code>Haven-&lt;version&gt;.jar</code> into <code>plugins/</code>.</li>
@@ -93,7 +93,7 @@
       </section>
 
       <section class="doc-section" id="commands" aria-labelledby="commands-title">
-        <div class="doc-head"><span class="ch-num">02</span><h2 id="commands-title">Commands</h2></div>
+        <div class="doc-head"><h2 id="commands-title">Commands</h2></div>
         <div class="doc-body">
           <div class="panel">
             <table class="cmd-table">
@@ -114,7 +114,7 @@
       </section>
 
       <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
-        <div class="doc-head"><span class="ch-num">03</span><h2 id="permissions-title">Permissions</h2></div>
+        <div class="doc-head"><h2 id="permissions-title">Permissions</h2></div>
         <div class="doc-body">
           <div class="panel">
             <table class="cmd-table">
@@ -139,7 +139,7 @@
       </section>
 
       <section class="doc-section" id="configuration" aria-labelledby="configuration-title">
-        <div class="doc-head"><span class="ch-num">04</span><h2 id="configuration-title">config.yml</h2></div>
+        <div class="doc-head"><h2 id="configuration-title">config.yml</h2></div>
         <div class="doc-body">
           <p>Covers home limits, the warmup and cooldown, storage, and sounds. Every option is commented in the generated file. The defaults:</p>
           <pre>homes:
@@ -162,7 +162,7 @@
       </section>
 
       <section class="doc-section" id="sounds" aria-labelledby="sounds-title">
-        <div class="doc-head"><span class="ch-num">05</span><h2 id="sounds-title">Sounds</h2></div>
+        <div class="doc-head"><h2 id="sounds-title">Sounds</h2></div>
         <div class="doc-body">
           <p>Each sound event has a namespaced <code>key</code>, <code>volume</code>, <code>pitch</code> and <code>source</code>. Custom resource pack sounds work too. Set a <code>key</code> to <code>""</code> to silence one event, or set <code>sounds.enabled: false</code> to turn off all sounds.</p>
           <div class="panel">
@@ -184,14 +184,14 @@
       </section>
 
       <section class="doc-section" id="messages" aria-labelledby="messages-title">
-        <div class="doc-head"><span class="ch-num">06</span><h2 id="messages-title">messages.yml</h2></div>
+        <div class="doc-head"><h2 id="messages-title">messages.yml</h2></div>
         <div class="doc-body">
           <p>Command and teleport feedback lives in <code>messages.yml</code> in <a href="https://docs.advntr.dev/minimessage/format.html" target="_blank" rel="noopener noreferrer">MiniMessage</a> format. Setting a message to <code>""</code> silences it. Run <code>/haven reload</code> to apply changes without restarting. Bukkit handles command permission denials before Haven receives the command.</p>
         </div>
       </section>
 
       <section class="doc-section" id="placeholders" aria-labelledby="placeholders-title">
-        <div class="doc-head"><span class="ch-num">07</span><h2 id="placeholders-title">PlaceholderAPI</h2></div>
+        <div class="doc-head"><h2 id="placeholders-title">PlaceholderAPI</h2></div>
         <div class="doc-body">
           <p>Install a PlaceholderAPI build compatible with your Paper version to use these placeholders. The player must be online.</p>
           <div class="panel">
@@ -211,7 +211,7 @@
       </section>
 
       <section class="doc-section" id="storage" aria-labelledby="storage-title">
-        <div class="doc-head"><span class="ch-num">08</span><h2 id="storage-title">Storage</h2></div>
+        <div class="doc-head"><h2 id="storage-title">Storage</h2></div>
         <div class="doc-body">
           <p>Haven stores one YAML file per player in <code>plugins/Haven/homes/&lt;uuid&gt;.yml</code>. You can edit these files while the server is stopped. Writes run on a background thread and are atomic, so a crash during a save cannot truncate a player's homes.</p>
         </div>
@@ -233,6 +233,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/particles.js?v=4"></script>
+  <script src="/assets/js/particles.js?v=5"></script>
 </body>
 </html>
