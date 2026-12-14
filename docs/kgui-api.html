@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search kGUI 1.0.0 constructors and methods by name or task. See Java inputs, return values, examples and automatic Paper events." />
+  <meta property="og:type"             content="website" />
+  <meta property="og:url"              content="https://kwlew.dev/docs/kgui-api.html" />
+  <link rel="canonical" href="https://kwlew.dev/docs/kgui-api.html" />
+  <meta property="og:title"            content="kGUI Function Reference &bull; kwlew.dev" />
+  <meta property="og:description"      content="Search kGUI 1.0.0 constructors and methods by name or task. See Java inputs, return values, examples and automatic Paper events." />
+  <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="twitter:card"            content="summary_large_image" />
+  <meta name="twitter:title"           content="kGUI Function Reference • kwlew.dev" />
+  <meta name="twitter:description"     content="Search kGUI 1.0.0 constructors and methods by name or task. See Java inputs, return values, examples and automatic Paper events." />
+  <meta name="twitter:image"           content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <title>kGUI Function Reference &bull; kwlew.dev</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
+  <link rel="stylesheet" href="/assets/css/kgui.css?v=2">
+  <script defer src="/assets/js/kgui.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particles-bg" aria-hidden="true"></canvas>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="wrap topbar-inner">
+      <a href="/" class="brand vt-brand">KWLEW<span>.DEV</span></a>
+
+      <div class="nav">
+        <a href="/#work" class="nav-item" aria-current="page">Work</a>
+        <a href="/#record" class="nav-item">Record</a>
+        <a href="/#live" class="nav-item">Live</a>
+        <a href="/#contact" class="nav-item">Contact</a>
+      </div>
+
+      <div class="topbar-meta">
+        <a class="availability" href="/#contact"><span class="led ok" aria-hidden="true"></span>Available</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap page" id="main">
+
+    <section class="page-hero page-hero--solo" aria-label="Introduction">
+      <div>
+        <p class="kicker"><a href="/docs/kgui.html">kGUI Docs</a> / 1.0.0</p>
+        <h1 class="page-title page-title--name">Function reference</h1>
+        <p class="hero-sub">Choose a task to see the Java method, what it needs and what it returns. New to kGUI? <a href="/docs/kgui.html#start">Build your first menu</a>.</p>
+      </div>
+    </section>
+    <div class="doc">
+      <nav id="contents" class="doc-nav" aria-label="Reference contents">
+        <span class="doc-nav-title">Jump to a class</span>
+        <ol>
+          <li><a href="#kgui">KGui (4)</a></li>
+          <li><a href="#items">Items (2)</a></li>
+          <li><a href="#button">Button (6)</a></li>
+          <li><a href="#menu">Menu (7)</a></li>
+          <li><a href="#menu-builder">Menu.Builder (9)</a></li>
+          <li><a href="#button-click">Button.Click (11)</a></li>
+          <li><a href="#session">Session (15)</a></li>
+          <li><a href="#paper-events">Paper events (5)</a></li>
+          <li><a href="/docs/kgui.html">← Back to the guide</a></li>
+        </ol>
+      </nav>
+      <div class="doc-main">
+        <div class="lookup" hidden>
+          <label for="query">Search by method, class or task</label>
+          <div>
+            <input type="search" id="query" placeholder="Try refresh, Session.next or arrow" autocomplete="off">
+            <button type="button">Clear</button>
+          </div>
+          <output id="matches" for="query"></output>
+        </div>
+        <details class="reading-key">
+          <summary>How to read a signature</summary>
+          <p>In <code>slot(int slot, Button button)</code>, each input starts with its type and ends with its name. Pass a whole number and a button, in that order. Empty parentheses take no inputs. Three dots allow several values. Some methods have multiple signatures, called overloads. Choose the one that matches your inputs.</p>
+          <p>A <code>boolean</code> means true or false. <code>Optional</code> can be empty. A <code>Collection</code> holds multiple values, such as a list of buttons. A <code>Function</code> turns an input into an output. An <code>IntFunction</code> takes a whole number. A <code>Consumer</code> performs an action with its input.</p>
+          <p>Examples are individual lines to use in your own methods. Variables such as <code>gui</code>, <code>player</code>, <code>menu</code> and <code>icon</code> refer to objects you have already created or received. See the <a href="/docs/kgui.html#first">complete plugin</a> for context.</p>
+        </details>
+      <section class="doc-section" id="kgui" aria-labelledby="kgui-title">
+        <div class="doc-head"><h2 id="kgui-title">KGui</h2><a href="/docs/kgui.html#lifecycle">Guide</a></div>
+        <div class="doc-body">
+          <p>Create one manager for your plugin. It connects Paper’s inventory events to the menus you open.</p>
+          <details class="method" id="kgui-constructor">
+            <summary><span>Connect your plugin to Paper</span><code>new KGui(Plugin plugin)</code></summary>
+            <p>Pass your JavaPlugin instance once in onEnable(). The constructor registers listeners and gives you a manager to save in a field.</p>
+            <p><strong>Returns</strong> <code>KGui</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">gui = new KGui(this);</pre>
+            </div>
+            <a href="#kgui-constructor">Link to this entry</a>
+          </details>
+          <details class="method" id="kgui-open">
+            <summary><span>Show a finished menu</span><code>open(Player player, Menu menu)</code></summary>
+            <p>Pass the online player and the menu you built. A successful open replaces the old view. An offline player or a cancelled open leaves the result empty. Use ifPresent to run code only on success.</p>
+            <p><strong>Returns</strong> <code>Optional&lt;Session&gt;</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">gui.open(player, menu).ifPresent(s -&gt; s.goTo(1));</pre>
+            </div>
+            <a href="#kgui-open">Link to this entry</a>
+          </details>
+          <details class="method" id="kgui-current">
+            <summary><span>Find an existing view</span><code>current(Player player)</code></summary>
+            <p>Pass a player to check whether this manager has an open session for their UUID. Use this in a command to update the current menu without opening another one.</p>
+            <p><strong>Returns</strong> <code>Optional&lt;Session&gt;</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">gui.current(player).ifPresent(s -&gt; s.refresh());</pre>
+            </div>
+            <a href="#kgui-current">Link to this entry</a>
+          </details>
+          <details class="method" id="kgui-close">
+            <summary><span>Shut down the whole manager</span><code>close()</code></summary>
+            <p>Call once when the plugin disables. It closes all its sessions and unregisters its listeners. Repeated calls are safe. Use session.close() for just one viewer.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">if (gui != null) gui.close();</pre>
+            </div>
+            <a href="#kgui-close">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="items" aria-labelledby="items-title">
+        <div class="doc-head"><h2 id="items-title">Items</h2><a href="/docs/kgui.html#items">Guide</a></div>
+        <div class="doc-body">
+          <p>Create the item a player sees. Material chooses its appearance. An ItemStack is the Bukkit object holding the item and its metadata.</p>
+          <details class="method" id="items-named">
+            <summary><span>Give an item a title and help text</span><code>named(Material material, Component name, Component... lore)</code></summary>
+            <p>Choose an item material, a display name and zero or more lines of smaller text called lore. Each text() creates an Adventure Component. A material without item metadata cannot be named.</p>
+            <p><strong>Returns</strong> <code>ItemStack</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">var icon = Items.named(Material.MAP, text("Map"), text("Click to explore"));</pre>
+            </div>
+            <a href="#items-named">Link to this entry</a>
+          </details>
+          <details class="method" id="items-material">
+            <summary><span>Use newer items on older servers</span><code>material(String name, Material fallback)</code></summary>
+            <p>Pass the desired item’s name in quotes. If the server cannot find it or the match is not an item, the second argument supplies a usable alternative. Pick a fallback available on every server you support.</p>
+            <p><strong>Returns</strong> <code>Material</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">var lamp = Items.material("COPPER_BULB", Material.REDSTONE_LAMP);</pre>
+            </div>
+            <a href="#items-material">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="button" aria-labelledby="button-title">
+        <div class="doc-head"><h2 id="button-title">Button</h2><a href="/docs/kgui.html#items">Guide</a></div>
+        <div class="doc-body">
+          <p>A button pairs an icon with an optional action. The examples use icon for an ItemStack, such as the map in Items.named.</p>
+          <details class="method" id="button-of">
+            <summary><span>Place a fixed icon</span><code>of(ItemStack item)</code></summary>
+            <p>The method clones the supplied stack. Editing the original afterwards leaves the icon unchanged. Use the result as decoration or attach a click handler.</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Button map = Button.of(icon);</pre>
+            </div>
+            <a href="#button-of">Link to this entry</a>
+          </details>
+          <details class="method" id="button-dynamic">
+            <summary><span>Show something different to each viewer</span><code>dynamic(Function&lt;Session, ItemStack&gt; icon)</code></summary>
+            <p>Supply a function that takes one session and produces an item whenever kGUI draws it. Return null or air to hide the button and disable clicks. Refresh it when its underlying data changes.</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Button badge = Button.dynamic(s -&gt; Items.named(Material.PAPER, text(s.player().getName())));</pre>
+            </div>
+            <a href="#button-dynamic">Link to this entry</a>
+          </details>
+          <details class="method" id="button-onClick">
+            <summary><span>React to a left or right click</span><code>onClick(Consumer&lt;Button.Click&gt; action)</code></summary>
+            <p>Supply a function that receives click information and returns nothing. Save the new button it returns. The original button stays unchanged. A second call replaces the handler.</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Button greet = Button.of(icon).onClick(c -&gt; c.player().sendMessage(text("Hello")));</pre>
+            </div>
+            <a href="#button-onClick">Link to this entry</a>
+          </details>
+          <details class="method" id="button-previous">
+            <summary><span>Add a back arrow</span><code>previous(ItemStack item)</code></summary>
+            <p>Provide the icon. The button calls previous() on the viewer’s session and hides itself on page one. Reserve a fixed slot for it outside the content area.</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.slot(18, Button.previous(Items.named(Material.ARROW, text("Back"))));</pre>
+            </div>
+            <a href="#button-previous">Link to this entry</a>
+          </details>
+          <details class="method" id="button-next">
+            <summary><span>Add a forward arrow</span><code>next(ItemStack item)</code></summary>
+            <p>Provide the icon. This button advances one page and automatically hides on the last page. A one-page menu never shows it.</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.slot(26, Button.next(Items.named(Material.ARROW, text("Next"))));</pre>
+            </div>
+            <a href="#button-next">Link to this entry</a>
+          </details>
+          <details class="method" id="button-close">
+            <summary><span>Add an exit button</span><code>close(ItemStack item)</code></summary>
+            <p>Pass an icon for a control whose only job is to close the viewer’s session. For additional actions before closing, use a custom handler and click.close().</p>
+            <p><strong>Returns</strong> <code>Button</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.slot(22, Button.close(Items.named(Material.BARRIER, text("Exit"))));</pre>
+            </div>
+            <a href="#button-close">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="menu" aria-labelledby="menu-title">
+        <div class="doc-head"><h2 id="menu-title">Menu</h2><a href="/docs/kgui.html#layout">Guide</a></div>
+        <div class="doc-body">
+          <p>A Menu is a finished layout. Use the two creation methods to get a builder, choose positions, then call build(). Each viewer gets their own session when you open the result.</p>
+          <details class="method" id="menu-chest">
+            <summary><span>Start a blank grid</span><code>chest(Component title, int rows)</code></summary>
+            <p>Supply the text shown above the inventory and a height from 1 to 6. Each row holds nine slots. Choose this when you know the slot numbers you want.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">var builder = Menu.chest(text("Travel"), 3);</pre>
+            </div>
+            <a href="#menu-chest">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-layout">
+            <summary><span>Sketch a layout with characters</span><code>layout(Component title, String... rows)</code></summary>
+            <p>Supply one to six strings of nine characters. A dot leaves a slot free, a star reserves a list position and each other symbol needs a binding. Here x needs a close button.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">var builder = Menu.layout(text("Travel"), "..*****..", "....x....");</pre>
+            </div>
+            <a href="#menu-layout">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-withContent">
+            <summary><span>Reuse a layout with a small list</span><code>withContent(Collection&lt;Button&gt; buttons)</code></summary>
+            <p>Pass ready-made buttons in display order. The result shares the original layout and close handler but holds a copy of your list. Open the new menu to display it. Reserve at least one content position for a nonempty list.</p>
+            <p><strong>Returns</strong> <code>Menu</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Menu favorites = menu.withContent(List.of(Button.of(icon)));</pre>
+            </div>
+            <a href="#menu-withContent">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-withContent-overload">
+            <summary><span>Reuse a layout with a large list</span><code>withContent(int size, IntFunction&lt;Button&gt; factory)</code></summary>
+            <p>Pass a nonnegative entry count and a function from absolute index to button. Only visible entries need buttons. Snapshot the data first so each index continues to match its name.</p>
+            <p><strong>Returns</strong> <code>Menu</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Menu results = menu.withContent(names.size(), i -&gt; Button.of(Items.named(Material.PAPER, text(names.get(i)))));</pre>
+            </div>
+            <a href="#menu-withContent-overload">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-size">
+            <summary><span>Count all chest positions</span><code>size()</code></summary>
+            <p>Returns rows times nine, including borders and blank spaces. Subtract one to get the highest valid slot. For three rows the result is 27 and the last slot is 26.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int lastSlot = menu.size() - 1;</pre>
+            </div>
+            <a href="#menu-size">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-pageSize">
+            <summary><span>Count spaces reserved for entries</span><code>pageSize()</code></summary>
+            <p>Counts stars and manually reserved content slots. Four reserved positions give space for four entries per page, even on a page with only one result. Zero means the layout has no content area.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int capacity = menu.pageSize();</pre>
+            </div>
+            <a href="#menu-pageSize">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-pages">
+            <summary><span>Find the number of pages</span><code>pages()</code></summary>
+            <p>The count rounds up. Four positions and nine entries make three pages. An empty list still has one page. Subtract one to get the index for the final page.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int lastPage = menu.pages() - 1;</pre>
+            </div>
+            <a href="#menu-pages">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="menu-builder" aria-labelledby="menu-builder-title">
+        <div class="doc-head"><h2 id="menu-builder-title">Menu.Builder</h2><a href="/docs/kgui.html#layout">Guide</a></div>
+        <div class="doc-body">
+          <p>Each setup method returns the same builder, so you can join calls with dots. Build the finished Menu once you have assigned the slots.</p>
+          <details class="method" id="menu-builder-slot">
+            <summary><span>Pin a control to one position</span><code>slot(int slot, Button button)</code></summary>
+            <p>Pass a free slot number and its button. Slot 0 is the upper left. In a three-row chest, slot 13 is the center. Assigning an occupied or out-of-range slot fails.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.slot(13, Button.of(icon));</pre>
+            </div>
+            <a href="#menu-builder-slot">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-contentSlots">
+            <summary><span>Reserve spaces for list entries</span><code>contentSlots(int... indices)</code></summary>
+            <p>Supply free slot numbers. They fill in reading order, even if supplied out of order. Each index must appear only once. Place these before the border.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.contentSlots(10, 12, 14, 16);</pre>
+            </div>
+            <a href="#menu-builder-contentSlots">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-border">
+            <summary><span>Frame a menu</span><code>border(Button button)</code></summary>
+            <p>Pass the decoration for unassigned edge slots. Assign edge controls first. Every position is on the edge in a one- or two-row chest.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.border(Button.of(Items.named(Material.GLASS, text(" "))));</pre>
+            </div>
+            <a href="#menu-builder-border">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-fill">
+            <summary><span>Decorate leftover gaps</span><code>fill(Button button)</code></summary>
+            <p>Supply the default icon for unassigned positions. It leaves reserved content spaces and hidden controls alone. Useful for a background behind a small group of buttons.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.fill(Button.of(Items.named(Material.GRAY_STAINED_GLASS_PANE, text(" "))));</pre>
+            </div>
+            <a href="#menu-builder-fill">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-bind">
+            <summary><span>Give a layout character a button</span><code>bind(char symbol, Button button)</code></summary>
+            <p>Supply a single character in single quotes and the button used at every occurrence. It must appear in the pattern. Dot and star have built-in meanings. Binding a symbol again replaces its old button.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.bind('x', Button.close(Items.named(Material.BARRIER, text("Close"))));</pre>
+            </div>
+            <a href="#menu-builder-bind">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-content">
+            <summary><span>Start with ready-made entries</span><code>content(Collection&lt;Button&gt; buttons)</code></summary>
+            <p>Provide a collection of buttons in the order players should see them. The builder copies it. Use stars or contentSlots to give the buttons somewhere to go.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.content(List.of(Button.of(icon)));</pre>
+            </div>
+            <a href="#menu-builder-content">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-content-overload">
+            <summary><span>Create entries only when visible</span><code>content(int size, IntFunction&lt;Button&gt; factory)</code></summary>
+            <p>Pass a nonnegative total and a function that turns each zero-based index into a button. It may run again on refresh. Avoid file reads, database queries and null buttons here.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.content(100, i -&gt; Button.of(Items.named(Material.PAPER, text("Ticket " + (i + 1)))));</pre>
+            </div>
+            <a href="#menu-builder-content-overload">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-onClose">
+            <summary><span>Clean up when a view ends</span><code>onClose(Consumer&lt;Session&gt; handler)</code></summary>
+            <p>Give it a function that receives the ending session once. It can release resources or cancel a timer. The session is already inactive. Schedule any inventory changes for a later tick.</p>
+            <p><strong>Returns</strong> <code>Menu.Builder</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">builder.onClose(s -&gt; s.player().sendMessage(text("Menu closed")));</pre>
+            </div>
+            <a href="#menu-builder-onClose">Link to this entry</a>
+          </details>
+          <details class="method" id="menu-builder-build">
+            <summary><span>Finish the design</span><code>build()</code></summary>
+            <p>Checks bindings and content capacity, then creates the menu. Further builder edits leave that menu intact. Pass the result to gui.open() to show it.</p>
+            <p><strong>Returns</strong> <code>Menu</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">Menu menu = builder.build();</pre>
+            </div>
+            <a href="#menu-builder-build">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="button-click" aria-labelledby="button-click-title">
+        <div class="doc-head"><h2 id="button-click-title">Button.Click</h2><a href="/docs/kgui.html#clicks">Guide</a></div>
+        <div class="doc-body">
+          <p>kGUI supplies this small record to your action. Read it inside onClick. You normally never construct a click yourself.</p>
+          <details class="method" id="button-click-session">
+            <summary><span>Reach the view that received this click</span><code>session()</code></summary>
+            <p>Use the returned session to change pages, replace entries or refresh other slots for this player. The variable named click comes from the handler.</p>
+            <p><strong>Returns</strong> <code>Session</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">click.session().goTo(0);</pre>
+            </div>
+            <a href="#button-click-session">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-player">
+            <summary><span>Send a message to the person who clicked</span><code>player()</code></summary>
+            <p>Returns the player from the click’s session. Check current permissions or balances on this player before changing game state.</p>
+            <p><strong>Returns</strong> <code>Player</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">click.player().sendMessage(text("Selected"));</pre>
+            </div>
+            <a href="#button-click-player">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-slot">
+            <summary><span>Identify the clicked chest position</span><code>slot()</code></summary>
+            <p>Returns a zero-based slot in the top inventory. Positions repeat across pages. Capture the entry’s ID in the button handler if you need to know which product was selected.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int position = click.slot();</pre>
+            </div>
+            <a href="#button-click-slot">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-type">
+            <summary><span>Give left and right clicks different jobs</span><code>type()</code></summary>
+            <p>Returns the Bukkit click kind. kGUI dispatches ordinary LEFT and RIGHT clicks only. Here right-clicking dismisses the menu.</p>
+            <p><strong>Returns</strong> <code>ClickType</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">if (click.type() == ClickType.RIGHT) click.close();</pre>
+            </div>
+            <a href="#button-click-type">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-refresh">
+            <summary><span>Redraw just this button</span><code>refresh()</code></summary>
+            <p>Call after changing the value displayed on the clicked icon. Equivalent to calling refresh(slot) on this session with the clicked position. A fixed snapshot stays the same.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">click.refresh();</pre>
+            </div>
+            <a href="#button-click-refresh">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-open">
+            <summary><span>Switch to another menu</span><code>open(Menu menu)</code></summary>
+            <p>Give it the finished submenu. It asks this manager to open it for the clicking player. A successful open ends the old view. Use gui.open directly if you need to check success.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">click.open(menu);</pre>
+            </div>
+            <a href="#button-click-open">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-close">
+            <summary><span>Finish after a selection</span><code>close()</code></summary>
+            <p>Closes only this viewer’s session. Use it after saving a selection or sending a confirmation. It also triggers the menu’s close callback.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">click.close();</pre>
+            </div>
+            <a href="#button-click-close">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-constructor">
+            <summary><span>Understand the record constructor</span><code>new Button.Click(Session session, int slot, ClickType type)</code></summary>
+            <p>Packages an existing session, position and click kind into a value. Creating it does not fire an event or schedule an action. Useful for testing your own handler with controlled inputs. Use the supplied record during normal play.</p>
+            <p><strong>Returns</strong> <code>Button.Click</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">var sample = new Button.Click(session, 13, ClickType.LEFT);</pre>
+            </div>
+            <a href="#button-click-constructor">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-equals">
+            <summary><span>Compare two click records</span><code>equals(Object other)</code></summary>
+            <p>Java generates this method for records. It checks that the other value is a Button.Click with equal session, slot and click type. Two separate clicks can have equal values. Use this for comparisons in tests.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">boolean same = click.equals(sample);</pre>
+            </div>
+            <a href="#button-click-equals">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-hashCode">
+            <summary><span>Understand how collections group clicks</span><code>hashCode()</code></summary>
+            <p>Java generates a number from the record fields for use by collections such as HashSet. Equal records have the same hash. Different records can share it too, so it cannot uniquely identify an event.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int hash = click.hashCode();</pre>
+            </div>
+            <a href="#button-click-hashCode">Link to this entry</a>
+          </details>
+          <details class="method" id="button-click-toString">
+            <summary><span>Inspect click details while debugging</span><code>toString()</code></summary>
+            <p>Java generates a readable description of the record including its session, slot and type. Use it in a temporary diagnostic message. Its format can change, so avoid parsing it.</p>
+            <p><strong>Returns</strong> <code>String</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">String details = click.toString();</pre>
+            </div>
+            <a href="#button-click-toString">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="session" aria-labelledby="session-title">
+        <div class="doc-head"><h2 id="session-title">Session</h2><a href="/docs/kgui.html#lifecycle">Guide</a></div>
+        <div class="doc-body">
+          <p>A session belongs to one player and one open view. Get it from gui.open, gui.current or click.session. Keep updates on the server thread.</p>
+          <details class="method" id="session-player">
+            <summary><span>Identify this viewer</span><code>player()</code></summary>
+            <p>Read the player associated with this view. A dynamic renderer can use their name, location or permissions to choose an icon.</p>
+            <p><strong>Returns</strong> <code>Player</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">String name = session.player().getName();</pre>
+            </div>
+            <a href="#session-player">Link to this entry</a>
+          </details>
+          <details class="method" id="session-menu">
+            <summary><span>Read the current layout and results</span><code>menu()</code></summary>
+            <p>Returns the menu for this view, including any changes made through session.content(). Use it to calculate the last page after filtering.</p>
+            <p><strong>Returns</strong> <code>Menu</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int pages = session.menu().pages();</pre>
+            </div>
+            <a href="#session-menu">Link to this entry</a>
+          </details>
+          <details class="method" id="session-getInventory">
+            <summary><span>Inspect the Bukkit inventory</span><code>getInventory()</code></summary>
+            <p>Returns the chest backing this session. Useful for reading viewer information. Change displayed buttons through the session so their handlers stay in sync with the icons.</p>
+            <p><strong>Returns</strong> <code>Inventory</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int viewers = session.getInventory().getViewers().size();</pre>
+            </div>
+            <a href="#session-getInventory">Link to this entry</a>
+          </details>
+          <details class="method" id="session-isOpen">
+            <summary><span>Check whether a late update still belongs here</span><code>isOpen()</code></summary>
+            <p>True while this view is active. Test the original session on the server thread after loading data. The initial render happens before activation, so this check belongs in the update callback.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">if (session.isOpen()) session.refresh();</pre>
+            </div>
+            <a href="#session-isOpen">Link to this entry</a>
+          </details>
+          <details class="method" id="session-page">
+            <summary><span>Read the current page index</span><code>page()</code></summary>
+            <p>The first page returns zero. Add one for a player-facing label. Keep the original number for calculations and navigation.</p>
+            <p><strong>Returns</strong> <code>int</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">int displayedPage = session.page() + 1;</pre>
+            </div>
+            <a href="#session-page">Link to this entry</a>
+          </details>
+          <details class="method" id="session-hasNext">
+            <summary><span>Decide whether to show a forward control</span><code>hasNext()</code></summary>
+            <p>True when a later page exists. This checks page boundaries without moving the viewer. Use isOpen separately to check whether the session is active.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">boolean showNext = session.hasNext();</pre>
+            </div>
+            <a href="#session-hasNext">Link to this entry</a>
+          </details>
+          <details class="method" id="session-hasPrevious">
+            <summary><span>Decide whether to show a back control</span><code>hasPrevious()</code></summary>
+            <p>True when the current page index is above zero. Use it inside a custom button renderer to hide an arrow on the first page.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">boolean showBack = session.hasPrevious();</pre>
+            </div>
+            <a href="#session-hasPrevious">Link to this entry</a>
+          </details>
+          <details class="method" id="session-next">
+            <summary><span>Advance by one page</span><code>next()</code></summary>
+            <p>Redraws the view and returns true on success. Returns false on the last page or after closing. This is the action behind Button.next.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">boolean moved = session.next();</pre>
+            </div>
+            <a href="#session-next">Link to this entry</a>
+          </details>
+          <details class="method" id="session-previous">
+            <summary><span>Move back one page</span><code>previous()</code></summary>
+            <p>Returns true if the viewer moved back. Returns false on the first page or when inactive. It never wraps to the last page.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">boolean moved = session.previous();</pre>
+            </div>
+            <a href="#session-previous">Link to this entry</a>
+          </details>
+          <details class="method" id="session-goTo">
+            <summary><span>Jump straight to a page</span><code>goTo(int target)</code></summary>
+            <p>Supply a zero-based index. Returns false if the view is inactive, the target is out of range or that page is already visible. A successful change redraws the view and returns true.</p>
+            <p><strong>Returns</strong> <code>boolean</code></p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.goTo(session.menu().pages() - 1);</pre>
+            </div>
+            <a href="#session-goTo">Link to this entry</a>
+          </details>
+          <details class="method" id="session-content">
+            <summary><span>Replace one player’s results</span><code>content(Collection&lt;Button&gt; buttons)</code></summary>
+            <p>Pass ready-made buttons. The view keeps its page if it still exists, otherwise it moves to the last available page. An empty list clears every entry. Other players keep their own results.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.content(List.of());</pre>
+            </div>
+            <a href="#session-content">Link to this entry</a>
+          </details>
+          <details class="method" id="session-content-overload">
+            <summary><span>Apply a large filtered result</span><code>content(int size, IntFunction&lt;Button&gt; factory)</code></summary>
+            <p>Supply the new entry count and a function that builds one button from its global index. This changes the active view and redraws visible entries. A closed view ignores the call.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.content(names.size(), i -&gt; Button.of(Items.named(Material.MAP, text(names.get(i)))));</pre>
+            </div>
+            <a href="#session-content-overload">Link to this entry</a>
+          </details>
+          <details class="method" id="session-refresh">
+            <summary><span>Update a specific position</span><code>refresh(int slot)</code></summary>
+            <p>Supply a valid inventory slot. Recomputes that dynamic or content slot and invalidates a pending click on it. Refreshing another slot leaves the click waiting.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.refresh(13);</pre>
+            </div>
+            <a href="#session-refresh">Link to this entry</a>
+          </details>
+          <details class="method" id="session-refresh-overload">
+            <summary><span>Update several related values</span><code>refresh()</code></summary>
+            <p>Recomputes all dynamic and content positions on the current page. Fixed decorations are skipped. Equal icons avoid inventory writes. A pending action is cancelled even when the icon looks unchanged.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.refresh();</pre>
+            </div>
+            <a href="#session-refresh-overload">Link to this entry</a>
+          </details>
+          <details class="method" id="session-close">
+            <summary><span>Dismiss one player’s view</span><code>close()</code></summary>
+            <p>Closes the inventory if the player is still viewing it and finishes the session. Calling it again has no effect. Other players can keep browsing.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head">Example</div>
+              <pre tabindex="0">session.close();</pre>
+            </div>
+            <a href="#session-close">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="paper-events" aria-labelledby="paper-events-title">
+        <div class="doc-head"><h2 id="paper-events-title">Paper events</h2><a href="/docs/kgui.html#clicks">Guide</a></div>
+        <div class="doc-body">
+          <p>These public KGui listener methods run automatically. Paper passes the event object. You can leave all five calls to Paper.</p>
+          <details class="method" id="paper-events-onClick">
+            <summary><span>Protect items and dispatch actions</span><code>onClick(InventoryClickEvent event)</code></summary>
+            <p>Checks ownership, blocks item movement and queues an allowed click for the next tick. Already cancelled clicks never trigger an action.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head event-label">Automatic event</div>
+              <pre tabindex="0">Player clicks a visible button → Paper calls KGui.onClick</pre>
+            </div>
+            <a href="#paper-events-onClick">Link to this entry</a>
+          </details>
+          <details class="method" id="paper-events-onDrag">
+            <summary><span>Prevent dragging stacks into the menu</span><code>onDrag(InventoryDragEvent event)</code></summary>
+            <p>Cancels drag operations while the player is viewing an inventory owned by this manager. No button action is dispatched.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head event-label">Automatic event</div>
+              <pre tabindex="0">Player drags a stack → Paper calls KGui.onDrag</pre>
+            </div>
+            <a href="#paper-events-onDrag">Link to this entry</a>
+          </details>
+          <details class="method" id="paper-events-onClose">
+            <summary><span>Finish a closed view</span><code>onClose(InventoryCloseEvent event)</code></summary>
+            <p>When the owner closes the inventory, the listener finishes the session. Use Menu.Builder.onClose to attach your own cleanup.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head event-label">Automatic event</div>
+              <pre tabindex="0">Player presses Escape → Paper calls KGui.onClose</pre>
+            </div>
+            <a href="#paper-events-onClose">Link to this entry</a>
+          </details>
+          <details class="method" id="paper-events-onQuit">
+            <summary><span>Release a departing player’s session</span><code>onQuit(PlayerQuitEvent event)</code></summary>
+            <p>Looks up the departing player’s current view and finishes it if it still exists. This covers disconnects without needing a separate quit listener in your plugin.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head event-label">Automatic event</div>
+              <pre tabindex="0">Player disconnects → Paper calls KGui.onQuit</pre>
+            </div>
+            <a href="#paper-events-onQuit">Link to this entry</a>
+          </details>
+          <details class="method" id="paper-events-onDisable">
+            <summary><span>Handle plugin shutdown</span><code>onDisable(PluginDisableEvent event)</code></summary>
+            <p>Checks which plugin is stopping. When it is the plugin that created this manager, the listener calls close(). Explicit cleanup in your own onDisable remains safe.</p>
+            <p><strong>Returns</strong> <code>void</code> (performs an action without giving you a value back)</p>
+            <div class="sample">
+              <div class="sample-head event-label">Automatic event</div>
+              <pre tabindex="0">Plugin stops → Paper calls KGui.onDisable</pre>
+            </div>
+            <a href="#paper-events-onDisable">Link to this entry</a>
+          </details>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-left">
+      <span>&copy; 2026 kwlew.dev</span>
+      <span>Fortaleza, BR</span>
+    </div>
+    <div class="site-footer-left">
+      <span><a href="/">Home</a></span>
+      <span><a href="/achievements.html">Record</a></span>
+      <span><a href="https://github.com/kwlew/kwlew.github.io" target="_blank" rel="noopener noreferrer">Source &#8599;</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/particles.js?v=5"></script>
+</body>
+</html>

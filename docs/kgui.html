@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css?v=37">
-  <link rel="stylesheet" href="/assets/css/kgui.css">
-  <script defer src="/assets/js/kgui.js"></script>
+  <link rel="stylesheet" href="/assets/css/kgui.css?v=2">
+  <script defer src="/assets/js/kgui.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,23 +47,31 @@
 
   <main class="wrap page" id="main">
 
-    <section class="page-hero page-hero--solo" aria-label="Introduction">
+    <section class="page-hero" aria-label="Introduction">
       <div>
-        <p class="kicker">Documentation / kGUI 1.0.0</p>
+        <p class="kicker">Documentation / <a href="/plugins/kgui.html">kGUI 1.0.0</a></p>
         <h1 class="page-title page-title--name vt-kgui">kGUI Docs</h1>
-        <p class="hero-sub">Build a chest menu in Java, connect it to a Paper command and update each player’s view independently.</p>
+        <p class="hero-sub">Build a chest menu that shows a player’s coordinates. Try moving the compass, then follow the Java code from the first command to the last click.</p>
         <div class="hero-actions">
-          <a class="btn" href="#first">Your first menu</a>
-          <a class="btn secondary" href="#examples">Complete examples</a>
-          <a class="btn secondary" href="/plugins/kgui.html">Library preview</a>
-          <a class="btn secondary" href="https://javadoc.io/doc/dev.kwlew/kgui/1.0.0">Javadoc ↗</a>
+          <a class="btn" href="#start">Start here</a>
+          <a class="btn secondary" href="/docs/kgui-api.html">Function reference</a>
+          <a class="btn secondary" href="#examples">Examples</a>
         </div>
       </div>
+      <figure class="slot-demo">
+        <figcaption>Choose a slot for the compass</figcaption>
+        <div id="slot-picker" aria-label="Three rows of nine slots" role="group"></div>
+        <noscript>The compass starts at slot 13, the center of the second row.</noscript>
+        <output id="slot-code">.slot(13, compass)</output>
+        <p id="slot-hint">Row 2, column 5. The barrier stays in slot 22.</p>
+      </figure>
     </section>
     <div class="doc">
       <nav id="contents" class="doc-nav" aria-label="Contents">
         <span class="doc-nav-title">Contents</span>
         <ol>
+          <li><a href="/docs/kgui-api.html">Find a function →</a></li>
+          <li><a href="#start">Start here</a></li>
           <li><a href="#install">Installation</a></li>
           <li><a href="#first">Your first menu</a></li>
           <li><a href="#lifecycle">KGui and sessions</a></li>
@@ -80,6 +88,33 @@
         </ol>
       </nav>
       <div class="doc-main">
+      <section class="doc-section" id="start" aria-labelledby="start-title">
+        <div class="doc-head"><h2 id="start-title">From Java to a chest</h2></div>
+        <div class="doc-body">
+          <p>Imagine typing <code>/menu</code> in Minecraft. A chest opens with a compass in the middle. Hover over it to read your position. Click the barrier to close the chest. You’ll build that interaction in a Paper plugin, a Java program that runs on the Minecraft server.</p>
+          <ol class="lesson-flow">
+            <li><b>Items.named</b>Give a compass a name and a line of help.</li>
+            <li><b>Button.dynamic</b>Read the player’s position to make that icon.</li>
+            <li><b>Menu.chest</b>Choose a title, row count and slot for the button.</li>
+            <li><b>gui.open</b>Show the finished menu to one player.</li>
+          </ol>
+          <p>Read the diagram as four jobs. The <strong>item</strong> is what you see. A <strong>button</strong> adds behavior. A <strong>menu</strong> arranges the buttons. Opening it creates a <strong>session</strong>, the live view for one player. Closing that view leaves the menu available for another player.</p>
+          <h3>Before writing code</h3>
+          <p>You’ll need a Java project that can already build a Paper plugin, a test server and a code editor. Find the file that controls your build. For <code>build.gradle.kts</code> use Kotlin DSL, for <code>build.gradle</code> use Groovy, and for <code>pom.xml</code> use Maven. Pick the matching instructions below. You only need one.</p>
+          <p>A <strong>dependency</strong> is code your project uses. A <strong>JAR</strong> packages compiled Java files. Shading puts kGUI inside your plugin’s JAR. Relocation gives that copy its own package name so it can coexist with a different version in another plugin.</p>
+          <details><summary>How do I read the Java examples?</summary>
+            <dl>
+              <dt><code>Menu menu = ...</code></dt><dd>The first word gives the type of value. The second is the variable name you choose. The equals sign saves the result on the right under that name. With <code>var</code>, Java figures out the type.</dd>
+              <dt><code>Menu.chest(text("Your location"), 3)</code></dt><dd>A method is a function attached to a class or object. The dot chooses the method. Parentheses hold its inputs. Here <code>text</code> turns a string into the formatted text type called a Component. The number 3 sets the height.</dd>
+              <dt><code>.slot(13, compass).build()</code></dt><dd>A builder collects settings. Each slot call hands the builder back so you can keep adding settings with dots. The final call produces a Menu. A semicolon ends the Java statement.</dd>
+              <dt><code>click -&gt; click.refresh()</code></dt><dd>The arrow creates a small function called a lambda. The left side names the input. The right side describes what to do when kGUI supplies that input later. Here the clicked button redraws itself.</dd>
+              <dt><code>Optional&lt;Session&gt;</code></dt><dd>This holds either one session or nothing. Calling <code>.ifPresent(s -&gt; s.refresh())</code> safely refreshes the view only when it exists.</dd>
+            </dl>
+          </details>
+          <p>Looking up a method? The <a href="/docs/kgui-api.html">function reference</a> lists its inputs, result and a situation where you would use it.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
       <section class="doc-section" id="install" aria-labelledby="install-title">
         <div class="doc-head"><h2 id="install-title">Installation</h2></div>
         <div class="doc-body">
@@ -189,6 +224,15 @@ public final class MyPlugin extends JavaPlugin {
     }
 }</pre>
           </div>
+          <h3>Follow the code in the order it runs</h3>
+          <ol class="steps">
+            <li><strong>Server startup.</strong> Paper calls <code>onEnable()</code>. The word <code>this</code> means the current plugin. <code>new KGui(this)</code> hooks into Paper’s inventory events. The field <code>gui</code> keeps that object available until shutdown.</li>
+            <li><strong>Menu setup.</strong> The code saves a recipe for the compass. The body after <code>session -&gt;</code> runs when the button needs drawing. The builder reserves slots 13 and 22 before placing glass along the edges.</li>
+            <li><strong>A player types /menu.</strong> Paper calls the command handler. The <code>instanceof</code> check skips the server console because only a player can see a chest. The handler returns true to tell Paper it handled the command.</li>
+            <li><strong>The inventory opens.</strong> The recipe reads the player’s location. For a player at X 12, Y 64 and Z −8, the item name becomes <code>12, 64, -8</code>. The smaller help text under an item name is called lore.</li>
+            <li><strong>A click arrives.</strong> The compass reads the coordinates again. At the same position the label stays the same. The barrier closes just this view. On plugin shutdown, <code>gui.close()</code> closes all remaining views.</li>
+          </ol>
+          <p><strong>Try an edit.</strong> Pick another position in the <a href="#slot-picker">compass preview</a>. Replace <code>.slot(13, compass)</code> with the displayed line. The preview leaves the original source above unchanged. Rebuild and restart the test server to see your change.</p>
           <p>Create the matching descriptor. In an existing plugin, merge the command under <code>commands</code> and keep your own main class. kGUI needs no entry under <code>depend</code>.</p>
           <div class="sample">
             <div class="sample-head">src/main/resources/plugin.yml</div>
@@ -214,6 +258,15 @@ import org.bukkit.event.inventory.ClickType;</pre>
       <section class="doc-section" id="lifecycle" aria-labelledby="lifecycle-title">
         <div class="doc-head"><h2 id="lifecycle-title">KGui and sessions</h2></div>
         <div class="doc-body">
+          <figure class="view-demo" hidden>
+            <figcaption>One directory, two players</figcaption>
+            <p>Both players start with the same six names. Turn Alex’s page and watch Sam’s view.</p>
+            <div class="viewer-pair">
+              <div data-viewer="Alex"></div>
+              <div data-viewer="Sam"></div>
+            </div>
+            <output id="view-code"></output>
+          </figure>
           <p>Think of <code>Menu</code> as a reusable description and <code>Session</code> as one open inventory. Create and use kGUI objects on the server thread. Your button closures still share any mutable data they capture. Create a fresh state object per open for a private counter or filter.</p>
           <dl>
             <dt><code>new KGui(plugin)</code></dt>
@@ -344,6 +397,16 @@ Button light = Button.dynamic(session -&gt; {
           </div>
           <p>The handler receives a <code>Button.Click</code> record. <code>session()</code> returns the originating view, <code>player()</code> its viewer, <code>slot()</code> the zero-based raw menu slot and <code>type()</code> the Bukkit <code>ClickType</code>. <code>open(menu)</code> starts a new view for this player. Build a back button explicitly if the player should return to the previous menu.</p>
           <h3>What happens between clicks</h3>
+          <p>A tick is one step of the server’s update loop. Paper is still processing inventory changes when it reports a click. kGUI waits until the following step to run your code. Here are two possible outcomes for the same click.</p>
+          <figure class="timing">
+            <figcaption>Click on the compass in slot 13</figcaption>
+            <ol class="lesson-flow">
+              <li>Click queued</li><li>Slot 22 refreshes</li><li><b>Action runs</b>Slot 13 is still valid.</li>
+            </ol>
+            <ol class="lesson-flow">
+              <li>Click queued</li><li>Slot 13 refreshes</li><li><b>Action skipped</b>The button may have changed.</li>
+            </ol>
+          </figure>
           <p>The action runs on the next tick so it can safely change inventories. Only one action can wait per session. Additional clicks while it waits are ignored. Closing the menu, navigating to another page, replacing content, refreshing the whole view or refreshing that slot invalidates the pending action. Refreshing an unrelated slot leaves it queued.</p>
           <p>The player must still be online. For a shop, look up the selected product by its stable ID, then check stock, price, balance and permission again inside the handler. A visible icon alone cannot authorize a purchase.</p>
         </div>
@@ -379,7 +442,18 @@ Button light = Button.dynamic(session -&gt; {
 }</pre>
           </div>
           <p>Add both methods to the first plugin. Before registering the command, create <code>Menu layout = directoryLayout();</code>. Replace the command’s <code>gui.open(player, menu)</code> call with <code>showDirectory(player, layout, List.of(&quot;Ada&quot;, &quot;Lin&quot;, &quot;Sam&quot;))</code>. Add more than 14 names to see the next arrow.</p>
+          <h3>Why does the second page start at index 14?</h3>
+          <p>Java lists start at zero. The first 14 names use indices 0 through 13. On the next page the same chest positions show the next group. The first name on that page is number 15 to a player, index 14 to Java, and still in chest slot 1 because slot 0 is a dot.</p>
+          <figure class="index-map">
+            <figcaption>First row of the directory</figcaption>
+            <div><b>Chest slot</b><span>0</span><strong>1</strong><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            <div><b>Pattern</b><span>.</span><strong>*</strong><span>*</span><span>*</span><span>*</span><span>*</span><span>*</span><span>*</span><span>.</span></div>
+            <div><b>Page 1 index</b><span>–</span><strong>0</strong><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>–</span></div>
+            <div><b>Page 2 index</b><span>–</span><strong>14</strong><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>–</span></div>
+          </figure>
+          <p>Try selecting ticket 15 in the <a href="/plugins/kgui.html">interactive catalog</a>. The number on the ticket changes as you turn pages. The highlighted column above shows which numbers belong to that one slot.</p>
           <h3>Choose how to supply entries</h3>
+          <p>For a short list, create all the buttons first. For a long list, give kGUI a count and a <strong>factory</strong>, a function that makes one button when asked for an index. A <strong>snapshot</strong> copies the list so that adding or removing names in the original cannot shift entries under a player’s cursor.</p>
           <dl>
             <dt><code>builder.content(buttons)</code> or <code>builder.content(size, factory)</code></dt>
             <dd>Sets the initial entries before <code>build()</code>. A collection is copied and preserves iteration order. A factory accepts a total count and an <code>IntFunction&lt;Button&gt;</code> for lazy creation.</dd>
@@ -449,6 +523,12 @@ Button jump = Button.dynamic(s -&gt; Items.named(Material.CLOCK,
       <section class="doc-section" id="async" aria-labelledby="async-title">
         <div class="doc-head"><h2 id="async-title">Background work</h2></div>
         <div class="doc-body">
+          <ol class="lesson-flow">
+            <li><b>Server thread</b>Open a loading screen. Save the session.</li>
+            <li><b>Worker thread</b>Read plain names from disk.</li>
+            <li><b>Server thread</b>Still open? Replace the loading screen.</li>
+          </ol>
+          <p>A thread runs a sequence of instructions. The server thread also updates the game for everyone. Waiting there for a file can pause play. A worker can wait separately. The scheduler lets you send a task to the worker and another back to the server when reading finishes.</p>
           <p>Keep Bukkit objects, item construction and every kGUI call on the server thread. Capture a path or identifier before dispatching work. Read plain data on a worker and schedule the result back on the server thread.</p>
           <div class="sample">
             <div class="sample-head">Add this method to MyPlugin alongside directoryLayout()</div>
