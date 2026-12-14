@@ -1,0 +1,80 @@
+.sample, .chest {
+  min-width: 0;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  font: var(--fs-sm)/1.6 var(--font-mono);
+}
+.sample-head {
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.sample pre {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  margin: 0;
+}
+.sample-head button, #slots button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--c-accent-soft);
+  cursor: pointer;
+}
+.sample-head button:hover { text-decoration: underline; }
+.sample :focus-visible, #slots :focus-visible, summary:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 1px;
+}
+.chest { max-width: 590px; }
+#page-count { color: var(--c-accent-soft); }
+#slots {
+  padding: clamp(8px, 1.4vw, 20px);
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: clamp(3px, .4vw, 7px);
+  background: var(--c-surface-sunken);
+}
+#slots > * {
+  aspect-ratio: 1;
+  min-width: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-hair);
+}
+#slots button {
+  border-color: var(--c-accent-deep);
+  background: rgba(var(--c-accent-rgb), .1);
+  font-weight: 600;
+}
+#slots button:hover, #slots [aria-pressed=true] {
+  color: var(--c-accent-ink);
+  background: var(--c-accent);
+}
+.chest output { display: block; padding: 12px 16px; }
+.doc-main, .spec-row dd { overflow-wrap: anywhere; }
+.doc-body h3 { margin-top: 30px; font-size: var(--fs-lg); }
+.doc-body summary { cursor: pointer; color: var(--c-accent-soft); }
+.doc-body details[open] summary { margin-bottom: 12px; }
+.doc-body details p + .sample { margin-top: 12px; }
+.doc-body dl { max-width: 74ch; }
+.doc-body dt { margin: 20px 0 6px; font-weight: 600; }
+.doc-body dd { color: var(--c-text-secondary); }
+@media (min-width: 1025px) {
+  .doc-nav { max-height: calc(100vh - 100px); overflow-y: auto; }
+}
+#slots button:not([aria-pressed]) {
+  font: 700 1.25rem/1 var(--font-body);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+#slots button:not([aria-pressed]):hover { background: var(--c-accent-soft); }
+@media (max-width: 1024px) {
+  .doc-section::after { content: ""; display: block; clear: both; }
+  .contents-link { float: right; margin-top: 12px; font-size: var(--fs-sm); }
+}
+@media (min-width: 1025px) {
+  .contents-link { display: none; }
+}

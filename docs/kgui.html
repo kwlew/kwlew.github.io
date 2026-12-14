@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A complete guide to kGUI 1.0.0 for Paper developers. Install the library, build chest menus, handle clicks and refresh paginated results safely." />
+  <meta property="og:type"             content="website" />
+  <meta property="og:url"              content="https://kwlew.dev/docs/kgui.html" />
+  <link rel="canonical" href="https://kwlew.dev/docs/kgui.html" />
+  <meta property="og:title"            content="kGUI Docs &bull; kwlew.dev" />
+  <meta property="og:description"      content="A complete guide to kGUI 1.0.0 for Paper developers. Install the library, build chest menus, handle clicks and refresh paginated results safely." />
+  <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="twitter:card"            content="summary_large_image" />
+  <meta name="twitter:title"           content="kGUI Docs • kwlew.dev" />
+  <meta name="twitter:description"     content="A complete guide to kGUI 1.0.0 for Paper developers. Install the library, build chest menus, handle clicks and refresh paginated results safely." />
+  <meta name="twitter:image"           content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <title>kGUI Docs &bull; kwlew.dev</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
+  <link rel="stylesheet" href="/assets/css/kgui.css">
+  <script defer src="/assets/js/kgui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particles-bg" aria-hidden="true"></canvas>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="wrap topbar-inner">
+      <a href="/" class="brand vt-brand">KWLEW<span>.DEV</span></a>
+
+      <div class="nav">
+        <a href="/#work" class="nav-item" aria-current="page">Work</a>
+        <a href="/#record" class="nav-item">Record</a>
+        <a href="/#live" class="nav-item">Live</a>
+        <a href="/#contact" class="nav-item">Contact</a>
+      </div>
+
+      <div class="topbar-meta">
+        <a class="availability" href="/#contact"><span class="led ok" aria-hidden="true"></span>Available</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap page" id="main">
+
+    <section class="page-hero page-hero--solo" aria-label="Introduction">
+      <div>
+        <p class="kicker">Documentation / kGUI 1.0.0</p>
+        <h1 class="page-title page-title--name vt-kgui">kGUI Docs</h1>
+        <p class="hero-sub">Build a chest menu in Java, connect it to a Paper command and update each player’s view independently.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#first">Your first menu</a>
+          <a class="btn secondary" href="#examples">Complete examples</a>
+          <a class="btn secondary" href="/plugins/kgui.html">Library preview</a>
+          <a class="btn secondary" href="https://javadoc.io/doc/dev.kwlew/kgui/1.0.0">Javadoc ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="doc">
+      <nav id="contents" class="doc-nav" aria-label="Contents">
+        <span class="doc-nav-title">Contents</span>
+        <ol>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#first">Your first menu</a></li>
+          <li><a href="#lifecycle">KGui and sessions</a></li>
+          <li><a href="#layout">Chest layouts</a></li>
+          <li><a href="#items">Items and buttons</a></li>
+          <li><a href="#clicks">Click handling</a></li>
+          <li><a href="#pagination">Pagination</a></li>
+          <li><a href="#refresh">Refreshing a view</a></li>
+          <li><a href="#async">Background work</a></li>
+          <li><a href="#close">Closing and cleanup</a></li>
+          <li><a href="#examples">Complete examples</a></li>
+          <li><a href="#errors">Troubleshooting</a></li>
+          <li><a href="#compatibility">Compatibility and source</a></li>
+        </ol>
+      </nav>
+      <div class="doc-main">
+      <section class="doc-section" id="install" aria-labelledby="install-title">
+        <div class="doc-head"><h2 id="install-title">Installation</h2></div>
+        <div class="doc-body">
+          <p>kGUI 1.0.0 is a Java library for Paper plugins. Start with a plugin project that already compiles against Paper. Add kGUI to its build, relocate the package into your own namespace and ship the shaded JAR. Server owners only install your plugin.</p>
+          <p>Use the <a href="https://central.sonatype.com/artifact/dev.kwlew/kgui">Maven Central artifact</a> and keep the Paper API dependency <code>compileOnly</code> in Gradle or <code>provided</code> in Maven. Paper supplies Adventure. Keep <code>dev.kwlew.kgui</code> in Java imports. Relocation happens when you package the plugin.</p>
+          <h3>Gradle with Shadow</h3>
+          <p>Apply <a href="https://gradleup.com/shadow/">Shadow</a> in your project first. Merge the following into your existing build and replace <code>com.example.myplugin</code> with your plugin package. Keep the repository you use to resolve Paper.</p>
+          <div class="sample">
+            <div class="sample-head">build.gradle.kts · Kotlin</div>
+            <pre tabindex="0">repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("dev.kwlew:kgui:1.0.0")
+}
+
+tasks.shadowJar {
+    relocate("dev.kwlew.kgui", "com.example.myplugin.internal.kgui")
+}</pre>
+          </div>
+          <details><summary>Use Groovy DSL</summary><div class="sample">
+            <div class="sample-head">build.gradle</div>
+            <pre tabindex="0">repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'dev.kwlew:kgui:1.0.0'
+}
+
+shadowJar {
+    relocate 'dev.kwlew.kgui', 'com.example.myplugin.internal.kgui'
+}</pre>
+          </div></details>
+          <p>Run <code>./gradlew shadowJar</code> and deploy the shaded output from <code>build/libs/</code>.</p>
+          <h3>Maven</h3>
+          <p>Add this dependency inside <code>&lt;dependencies&gt;</code> in your POM.</p>
+          <div class="sample">
+            <div class="sample-head">pom.xml · dependency</div>
+            <pre tabindex="0">&lt;dependency&gt;
+    &lt;groupId&gt;dev.kwlew&lt;/groupId&gt;
+    &lt;artifactId&gt;kgui&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;</pre>
+          </div>
+          <p>Configure the <a href="https://maven.apache.org/plugins/maven-shade-plugin/">Maven Shade Plugin</a> to run the <code>shade</code> goal during <code>package</code>. Add this block inside its execution’s <code>&lt;configuration&gt;</code>.</p>
+          <div class="sample">
+            <div class="sample-head">pom.xml · relocation</div>
+            <pre tabindex="0">&lt;relocations&gt;
+    &lt;relocation&gt;
+        &lt;pattern&gt;dev.kwlew.kgui&lt;/pattern&gt;
+        &lt;shadedPattern&gt;com.example.myplugin.internal.kgui&lt;/shadedPattern&gt;
+    &lt;/relocation&gt;
+&lt;/relocations&gt;</pre>
+          </div>
+          <p>Run <code>mvn package</code> and deploy the shaded plugin from <code>target/</code>. Include the <a href="https://github.com/kwlew/kGUI/blob/v1.0.0/LICENSE">MIT copyright and permission notice</a> when redistributing kGUI.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="first" aria-labelledby="first-title">
+        <div class="doc-head"><h2 id="first-title">Your first menu</h2></div>
+        <div class="doc-body">
+          <p>This complete plugin adds <code>/menu</code>. It builds one three-row chest at startup. Every open reads the current player’s block coordinates. Click the compass to read them again or the barrier to close.</p>
+          <div class="sample">
+            <div class="sample-head">src/main/java/com/example/myplugin/MyPlugin.java</div>
+            <pre tabindex="0">package com.example.myplugin;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.KGui;
+import dev.kwlew.kgui.Menu;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import static net.kyori.adventure.text.Component.text;
+
+public final class MyPlugin extends JavaPlugin {
+    private KGui gui;
+
+    @Override
+    public void onEnable() {
+        gui = new KGui(this);
+
+        Button compass = Button.dynamic(session -&gt; {
+            var pos = session.player().getLocation();
+            String xyz = pos.getBlockX() + ", " + pos.getBlockY() + ", " + pos.getBlockZ();
+            return Items.named(Material.COMPASS, text(xyz), text("Click to refresh"));
+        }).onClick(click -&gt; click.refresh());
+
+        Menu menu = Menu.chest(text("Your location"), 3)
+                .slot(13, compass)
+                .slot(22, Button.close(Items.named(Material.BARRIER, text("Close"))))
+                .border(Button.of(Items.named(Material.GRAY_STAINED_GLASS_PANE, text(" "))))
+                .build();
+
+        getCommand("menu").setExecutor((sender, command, label, args) -&gt; {
+            if (sender instanceof Player player) gui.open(player, menu);
+            return true;
+        });
+    }
+
+    @Override
+    public void onDisable() {
+        if (gui != null) gui.close();
+    }
+}</pre>
+          </div>
+          <p>Create the matching descriptor. In an existing plugin, merge the command under <code>commands</code> and keep your own main class. kGUI needs no entry under <code>depend</code>.</p>
+          <div class="sample">
+            <div class="sample-head">src/main/resources/plugin.yml</div>
+            <pre tabindex="0">name: MyPlugin
+version: '1.0.0'
+main: com.example.myplugin.MyPlugin
+api-version: '1.17'
+commands:
+  menu:
+    description: Show your current coordinates</pre>
+          </div>
+          <p>Start a test server with your shaded JAR. Run <code>/menu</code>, close it, walk a few blocks and reopen it. The compass should show the new position. Have another player open the same menu to check that their coordinates stay independent.</p>
+          <p>The remaining Java snippets use these imports alongside the ones above. Place menu-building snippets in a method such as <code>onEnable()</code>.</p>
+          <div class="sample">
+            <div class="sample-head">Additional imports</div>
+            <pre tabindex="0">import dev.kwlew.kgui.Session;
+import java.util.List;
+import org.bukkit.event.inventory.ClickType;</pre>
+          </div>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="lifecycle" aria-labelledby="lifecycle-title">
+        <div class="doc-head"><h2 id="lifecycle-title">KGui and sessions</h2></div>
+        <div class="doc-body">
+          <p>Think of <code>Menu</code> as a reusable description and <code>Session</code> as one open inventory. Create and use kGUI objects on the server thread. Your button closures still share any mutable data they capture. Create a fresh state object per open for a private counter or filter.</p>
+          <dl>
+            <dt><code>new KGui(plugin)</code></dt>
+            <dd>Registers a listener for clicks, drags, inventory closes, player quits and plugin disable. Create one instance in <code>onEnable()</code>. The listener recognizes its own sessions by their inventory holder.</dd>
+            <dt><code>gui.open(player, menu)</code></dt>
+            <dd>Returns <code>Optional&lt;Session&gt;</code>. An offline player or cancelled open produces an empty result. The initial render happens before activation, so use the renderer’s session directly. A successful replacement finishes the previous session.</dd>
+            <dt><code>gui.current(player)</code></dt>
+            <dd>Looks up the active session by player UUID. Returns empty if this instance has no view for them. Useful in commands and event handlers.</dd>
+            <dt><code>session.player()</code>, <code>session.menu()</code>, <code>session.getInventory()</code></dt>
+            <dd>Read the viewer, current menu and Bukkit inventory. The session implements <code>InventoryHolder</code>. After content replacement, read the new menu from the session. Direct inventory writes can leave a different action behind the displayed icon.</dd>
+            <dt><code>session.isOpen()</code>, <code>session.close()</code></dt>
+            <dd>Check whether the session is active or close this view. Closing an inactive view has no effect. Avoid a try-with-resources block around an open session since leaving the block would close it immediately.</dd>
+            <dt><code>gui.close()</code></dt>
+            <dd>Closes tracked sessions and unregisters listeners. Calling it again is safe. Opening another view after shutdown throws <code>IllegalStateException</code>. Create a new instance when the plugin starts again.</dd>
+          </dl>
+          <div class="sample">
+            <div class="sample-head">Read an open view from a command</div>
+            <pre tabindex="0">gui.current(player).ifPresent(session -&gt; {
+    int page = session.page() + 1;
+    player.sendMessage(text("Page " + page + " of " + session.menu().pages()));
+});</pre>
+          </div>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="layout" aria-labelledby="layout-title">
+        <div class="doc-head"><h2 id="layout-title">Chest layouts</h2></div>
+        <div class="doc-body">
+          <p>Both constructors return a <code>Menu.Builder</code>. Choose a title as an Adventure <code>Component</code> and one to six rows. Each row spans nine slots. Slot numbers start at zero and run left to right, then top to bottom. Row and column also start at zero, so use <code>row * 9 + column</code>.</p>
+          <div class="sample">
+            <div class="sample-head">Three-row slot map</div>
+            <pre tabindex="0"> 0   1   2   3   4   5   6   7   8
+ 9  10  11  12  13  14  15  16  17
+18  19  20  21  22  23  24  25  26</pre>
+          </div>
+          <h3>Place controls by number</h3>
+          <div class="sample">
+            <div class="sample-head">Reserve the edges before adding a border</div>
+            <pre tabindex="0">Button edge = Button.of(Items.named(Material.BLUE_STAINED_GLASS_PANE, text(" ")));
+Button gap = Button.of(Items.named(Material.GRAY_STAINED_GLASS_PANE, text(" ")));
+Menu palette = Menu.chest(text("Palette"), 3)
+        .contentSlots(10, 12, 14, 16)
+        .slot(22, Button.close(Items.named(Material.BARRIER, text("Close"))))
+        .border(edge)
+        .fill(gap)
+        .build();</pre>
+          </div>
+          <dl>
+            <dt><code>Menu.chest(title, rows)</code></dt>
+            <dd>Starts with a blank chest. <code>slot(index, button)</code> assigns one fixed position. A fixed position can still hold a dynamic button.</dd>
+            <dt><code>contentSlots(int... indices)</code></dt>
+            <dd>Reserves positions for paged entries. Reading order determines their offsets even if you list the indices in a different order. Unused positions on the final page stay empty.</dd>
+            <dt><code>border(button)</code></dt>
+            <dd>Assigns every unclaimed edge at the time of the call. On a one- or two-row chest every slot touches an edge. Reserve controls and content first.</dd>
+            <dt><code>fill(button)</code></dt>
+            <dd>Supplies a default for remaining unassigned positions at build time. Hidden controls and unused content positions retain their reserved space.</dd>
+          </dl>
+          <h3>Draw the same layout with symbols</h3>
+          <div class="sample">
+            <div class="sample-head">Nine characters per row</div>
+            <pre tabindex="0">Menu drawn = Menu.layout(text("Palette"),
+                "#########",
+                "#*.*.*.*#",
+                "####x####")
+        .bind('#', edge)
+        .bind('x', Button.close(Items.named(Material.BARRIER, text("Close"))))
+        .fill(gap)
+        .build();</pre>
+          </div>
+          <p>In <code>Menu.layout(title, rows...)</code>, a dot leaves a position free for a slot, border or filler. A star reserves content. Every other character, including a space, needs a <code>bind(symbol, button)</code>. A repeated symbol reuses its binding. Calling <code>bind</code> again replaces that binding.</p>
+          <p>Call <code>build()</code> to compile an immutable snapshot. Later builder edits leave that menu intact. <code>menu.size()</code> counts all inventory slots, <code>menu.pageSize()</code> counts only content positions and <code>menu.pages()</code> counts pages. Both layouts above have 27 slots, four content positions and one empty page.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="items" aria-labelledby="items-title">
+        <div class="doc-head"><h2 id="items-title">Items and buttons</h2></div>
+        <div class="doc-body">
+          <p>Use Adventure components for titles, item names and lore. You can pass a custom Bukkit <code>ItemStack</code> directly to a button for metadata beyond the helpers.</p>
+          <div class="sample">
+            <div class="sample-head">A viewer-specific control</div>
+            <pre tabindex="0">Material icon = Items.material("COPPER_BULB", Material.REDSTONE_LAMP);
+Button light = Button.dynamic(session -&gt; {
+    var viewer = session.player();
+    if (!viewer.hasPermission("demo.light")) return null;
+    return Items.named(icon, text("Light for " + viewer.getName()),
+            text("Click to check the time"), text("Uses your current world"));
+}).onClick(click -&gt; {
+    if (!click.player().hasPermission("demo.light")) {
+        click.refresh();
+        return;
+    }
+    click.player().sendMessage(text("World time " + click.player().getWorld().getTime()));
+});</pre>
+          </div>
+          <dl>
+            <dt><code>Items.named(material, name, lore...)</code></dt>
+            <dd>Creates a new stack with a display name. Each optional component becomes one lore line. Use an item material with metadata. Missing metadata triggers <code>IllegalArgumentException</code>.</dd>
+            <dt><code>Items.material(name, fallback)</code></dt>
+            <dd>Looks up a material by string and checks that it is an item. Missing or non-item matches use the fallback. Choose a fallback constant available on your oldest server.</dd>
+            <dt><code>Button.of(item)</code></dt>
+            <dd>Clones the stack immediately. Later changes to your original stack leave the snapshot intact. Omit the action for a decoration.</dd>
+            <dt><code>Button.dynamic(session -&gt; item)</code></dt>
+            <dd>Computes an icon during render. Return <code>null</code> or air to hide it and disable its action. A refresh can bring it back. Keep renderers free of state changes and I/O.</dd>
+            <dt><code>button.onClick(action)</code></dt>
+            <dd>Returns a new button with one action. Chain the result into the builder or keep the returned value. Another call replaces that action.</dd>
+            <dt><code>Button.close(item)</code></dt>
+            <dd>A snapshot button that closes the viewer’s session. Use <code>click.close()</code> when the handler also needs to perform another task.</dd>
+          </dl>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="clicks" aria-labelledby="clicks-title">
+        <div class="doc-head"><h2 id="clicks-title">Click handling</h2></div>
+        <div class="doc-body">
+          <p>kGUI cancels movement in the top and bottom inventories, including drag events, hotbar swaps and shift-clicks. It accepts ordinary left and right clicks from the owner on visible menu buttons with actions. An event already cancelled by another listener cannot trigger an action.</p>
+          <div class="sample">
+            <div class="sample-head">Open a submenu or close the current view</div>
+            <pre tabindex="0">Button choose = Button.of(Items.named(Material.BOOK, text("Palette"),
+        text("Left to browse"), text("Right to close")))
+        .onClick(click -&gt; {
+            if (click.type() == ClickType.RIGHT) {
+                click.close();
+                return;
+            }
+            click.player().sendMessage(text("Opened from slot " + click.slot()));
+            click.open(palette);
+        });</pre>
+          </div>
+          <p>The handler receives a <code>Button.Click</code> record. <code>session()</code> returns the originating view, <code>player()</code> its viewer, <code>slot()</code> the zero-based raw menu slot and <code>type()</code> the Bukkit <code>ClickType</code>. <code>open(menu)</code> starts a new view for this player. Build a back button explicitly if the player should return to the previous menu.</p>
+          <h3>What happens between clicks</h3>
+          <p>The action runs on the next tick so it can safely change inventories. Only one action can wait per session. Additional clicks while it waits are ignored. Closing the menu, navigating to another page, replacing content, refreshing the whole view or refreshing that slot invalidates the pending action. Refreshing an unrelated slot leaves it queued.</p>
+          <p>The player must still be online. For a shop, look up the selected product by its stable ID, then check stock, price, balance and permission again inside the handler. A visible icon alone cannot authorize a purchase.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="pagination" aria-labelledby="pagination-title">
+        <div class="doc-head"><h2 id="pagination-title">Pagination</h2></div>
+        <div class="doc-body">
+          <p>Reserve at least one content position with <code>*</code> or <code>contentSlots(...)</code> before supplying a nonempty list. Here the directory has 14 positions. The arrows occupy slots 18 and 26 and the close button occupies slot 22.</p>
+          <div class="sample">
+            <div class="sample-head">Reusable directory template</div>
+            <pre tabindex="0">private Menu directoryLayout() {
+    return Menu.layout(text("Directory"),
+                    ".*******.",
+                    ".*******.",
+                    "&lt;...x...&gt;")
+            .bind('&lt;', Button.previous(Items.named(Material.ARROW, text("Previous"))))
+            .bind('&gt;', Button.next(Items.named(Material.ARROW, text("Next"))))
+            .bind('x', Button.close(Items.named(Material.BARRIER, text("Close"))))
+            .build();
+}</pre>
+          </div>
+          <div class="sample">
+            <div class="sample-head">Open a snapshot of the results</div>
+            <pre tabindex="0">private void showDirectory(Player player, Menu layout, java.util.List&lt;String&gt; results) {
+    var names = java.util.List.copyOf(results);
+    Menu directory = layout.withContent(names.size(), index -&gt; {
+        String name = names.get(index);
+        return Button.of(Items.named(Material.PAPER, text(name)))
+                .onClick(click -&gt; click.player().sendMessage(text("Selected " + name)));
+    });
+    gui.open(player, directory);
+}</pre>
+          </div>
+          <p>Add both methods to the first plugin. Before registering the command, create <code>Menu layout = directoryLayout();</code>. Replace the command’s <code>gui.open(player, menu)</code> call with <code>showDirectory(player, layout, List.of(&quot;Ada&quot;, &quot;Lin&quot;, &quot;Sam&quot;))</code>. Add more than 14 names to see the next arrow.</p>
+          <h3>Choose how to supply entries</h3>
+          <dl>
+            <dt><code>builder.content(buttons)</code> or <code>builder.content(size, factory)</code></dt>
+            <dd>Sets the initial entries before <code>build()</code>. A collection is copied and preserves iteration order. A factory accepts a total count and an <code>IntFunction&lt;Button&gt;</code> for lazy creation.</dd>
+            <dt><code>menu.withContent(buttons)</code> or <code>menu.withContent(size, factory)</code></dt>
+            <dd>Returns another menu that shares the compiled layout and close handler. Keep the template for future opens. Existing sessions retain their own entries.</dd>
+            <dt><code>session.content(buttons)</code> or <code>session.content(size, factory)</code></dt>
+            <dd>Immediately replaces one active viewer’s results. The page stays the same if possible and moves to the new last page if needed. Inactive sessions ignore the call.</dd>
+          </dl>
+          <p>The factory receives an absolute zero-based index, computed as <code>page * pageSize + offset</code>. On the second page the first star uses index 14. Returning a null button fails during rendering. To hide an entry, return a dynamic button whose renderer returns null. Its position still counts toward the page size.</p>
+          <h3>Navigate and filter</h3>
+          <div class="sample">
+            <div class="sample-head">Replace one viewer’s results from a handler</div>
+            <pre tabindex="0">Button shortlist = Button.of(Items.named(Material.HOPPER, text("Favorites")))
+        .onClick(click -&gt; click.session().content(List.of(
+                Button.of(Items.named(Material.MAP, text("Harbor"))),
+                Button.of(Items.named(Material.MAP, text("Market"))))));
+Button jump = Button.dynamic(s -&gt; Items.named(Material.CLOCK,
+        text("Page " + (s.page() + 1) + " of " + s.menu().pages())))
+        .onClick(click -&gt; {
+            Session s = click.session();
+            s.goTo(click.type() == ClickType.LEFT ? 0 : s.menu().pages() - 1);
+        });</pre>
+          </div>
+          <p>Put these buttons in free positions with <code>.slot(20, shortlist).slot(24, jump)</code> before building the directory. An empty menu still has one page. A menu with 10,000 entries and 14 positions has 715 pages. Its last page contains four entries.</p>
+          <p><code>Button.previous(item)</code> and <code>Button.next(item)</code> hide when unavailable. Custom controls can check <code>session.hasPrevious()</code> and <code>session.hasNext()</code>. The methods <code>previous()</code>, <code>next()</code> and <code>goTo(target)</code> return true only when navigation succeeds. Inactive views, out-of-range targets and the current page return false.</p>
+          <p>Try the <a href="/plugins/kgui.html">interactive catalog</a> to compare a ticket’s global index with its slot on each page.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="refresh" aria-labelledby="refresh-title">
+        <div class="doc-head"><h2 id="refresh-title">Refreshing a view</h2></div>
+        <div class="doc-body">
+          <p>kGUI renders the initial inventory when you open it. Changes in your data source need an explicit refresh. Choose the smallest update that covers every icon and action affected by the change.</p>
+          <dl>
+            <dt><code>click.refresh()</code></dt>
+            <dd>Renders the clicked slot again. The first menu uses this to update the compass.</dd>
+            <dt><code>session.refresh(slot)</code></dt>
+            <dd>Targets a specific dynamic or content position. Pass a valid inventory slot even if the session has closed. Fixed snapshot decorations are skipped.</dd>
+            <dt><code>session.refresh()</code></dt>
+            <dd>Recalculates dynamic and content positions in the current view. Use this after changing a setting that affects several buttons.</dd>
+          </dl>
+          <div class="sample">
+            <div class="sample-head">Per-open state and a conditional reset button</div>
+            <pre tabindex="0">private Menu counterMenu() {
+    class Counter { int value; }
+    Counter counter = new Counter();
+    Button count = Button.dynamic(s -&gt; Items.named(Material.CLOCK,
+            text("Count " + counter.value))).onClick(click -&gt; {
+        counter.value += click.type() == ClickType.LEFT ? 1 : -1;
+        click.refresh();
+        click.session().refresh(6);
+    });
+    Button reset = Button.dynamic(s -&gt; counter.value == 0 ? null
+            : Items.named(Material.SPONGE, text("Reset"))).onClick(click -&gt; {
+        counter.value = 0;
+        click.session().refresh();
+    });
+    return Menu.chest(text("Counter"), 1).slot(2, count).slot(6, reset).build();
+}</pre>
+          </div>
+          <p>Call <code>gui.open(player, counterMenu())</code> each time. Sharing the result of <code>counterMenu()</code> would share the captured number. The reset icon disappears when the count returns to zero.</p>
+          <h3>How rendering handles changes</h3>
+          <p>kGUI computes the next buttons and icons before writing to the inventory. Equal icons skip inventory writes, while a new action can still replace the previous one. If a factory throws during a page or content change, kGUI restores the previous menu and page and propagates the error. Side effects in your own code cannot be rolled back. Calling refresh recursively from a renderer throws <code>IllegalStateException</code> on an active session.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="async" aria-labelledby="async-title">
+        <div class="doc-head"><h2 id="async-title">Background work</h2></div>
+        <div class="doc-body">
+          <p>Keep Bukkit objects, item construction and every kGUI call on the server thread. Capture a path or identifier before dispatching work. Read plain data on a worker and schedule the result back on the server thread.</p>
+          <div class="sample">
+            <div class="sample-head">Add this method to MyPlugin alongside directoryLayout()</div>
+            <pre tabindex="0">private void loadNames(Player player, java.nio.file.Path file) {
+    var scheduler = getServer().getScheduler();
+    Menu loading = directoryLayout().withContent(List.of(
+            Button.of(Items.named(Material.PAPER, text("Loading...")))));
+    gui.open(player, loading).ifPresent(session -&gt; {
+        scheduler.runTaskAsynchronously(this, () -&gt; {
+            try {
+                var names = java.nio.file.Files.readAllLines(file);
+                scheduler.runTask(this, () -&gt; {
+                    if (!session.isOpen()) return;
+                    session.content(names.size(), i -&gt;
+                            Button.of(Items.named(Material.PAPER, text(names.get(i)))));
+                });
+            } catch (java.io.IOException error) {
+                scheduler.runTask(this, () -&gt; {
+                    getLogger().warning(error.toString());
+                    if (session.isOpen()) session.content(List.of(
+                            Button.of(Items.named(Material.BARRIER, text("Read failed")))));
+                });
+            }
+        });
+    });
+}</pre>
+          </div>
+          <p>Use the session returned by the original open. A fresh <code>gui.current(player)</code> lookup may point to a completely different menu by the time the data arrives. For overlapping searches in one session, also compare a request number before applying results so an older response cannot replace newer matches.</p>
+          <p>For a database-backed directory, fetch a snapshot or cache results in advance. A lazy button factory runs synchronously whenever visible entries refresh. A blocking query there can stall the server.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="close" aria-labelledby="close-title">
+        <div class="doc-head"><h2 id="close-title">Closing and cleanup</h2></div>
+        <div class="doc-body">
+          <p>Attach <code>onClose</code> before <code>build()</code>. The handler receives the ending session once, after it becomes inactive and leaves the active session map. It runs synchronously during teardown. Use it to release per-view resources such as repeating tasks.</p>
+          <div class="sample">
+            <div class="sample-head">Cancel a periodic refresh when the view closes</div>
+            <pre tabindex="0">private void openClock(Player player) {
+    class Clock { org.bukkit.scheduler.BukkitTask task; }
+    Clock clock = new Clock();
+    Menu menu = Menu.chest(text("World time"), 1)
+            .slot(4, Button.dynamic(s -&gt; Items.named(Material.CLOCK,
+                    text("Ticks " + s.player().getWorld().getTime()))))
+            .onClose(s -&gt; {
+                if (clock.task != null) clock.task.cancel();
+            }).build();
+    gui.open(player, menu).ifPresent(s -&gt; {
+        clock.task = getServer().getScheduler().runTaskTimer(
+                this, () -&gt; s.refresh(4), 20L, 20L);
+    });
+}</pre>
+          </div>
+          <p>Escape, an explicit close, replacement, disconnect and plugin shutdown can all end a session. Avoid reopening a menu unconditionally from <code>onClose</code>. If you need an inventory change, schedule it for the next tick while the plugin is enabled and check the player is online and has no conflicting view. For normal navigation prefer <code>click.open(otherMenu)</code>.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="examples" aria-labelledby="examples-title">
+        <div class="doc-head"><h2 id="examples-title">Complete examples</h2></div>
+        <div class="doc-body">
+          <p>These five classes and two resources form one tutorial plugin. In a Paper project with kGUI bundled, put the classes in <code>src/main/java/com/example/kgui/</code> and the two files in <code>src/main/resources/</code>. Build the shaded JAR, install it on a test server and run <code>/kguide</code>. Close a lesson and run the command again to return home.</p>
+          <details><summary>ExamplesPlugin.java</summary><p>Command registration, home menu and session inspection.</p><div class="sample">
+            <div class="sample-head">ExamplesPlugin.java</div>
+            <pre tabindex="0">package com.example.kgui;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.KGui;
+import dev.kwlew.kgui.Menu;
+import dev.kwlew.kgui.Session;
+import java.io.File;
+import java.util.List;
+import org.bukkit.Material;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import static net.kyori.adventure.text.Component.text;
+
+public final class ExamplesPlugin extends JavaPlugin {
+    private KGui gui;
+    private Menu home;
+
+    @Override
+    public void onEnable() {
+        gui = new KGui(this); // One listener for every lesson and player.
+        if (!new File(getDataFolder(), "destinations.txt").exists()) {
+            saveResource("destinations.txt", false);
+        }
+
+        // Share immutable menus. The counter needs fresh mutable state on each open.
+        Menu palette = Palette.menu();
+        Menu catalog = Catalog.menu();
+        Destinations destinations = new Destinations(this, gui);
+
+        // Slots count from zero across each row. Reserve edge controls before border().
+        home = Menu.chest(text("kGUI lessons"), 3)
+                .slot(10, Button.of(Items.named(Material.CLOCK, text("1. Counter")))
+                        .onClick(click -&gt; click.open(new Counter().menu())))
+                .slot(12, Button.of(Items.named(Material.RED_WOOL, text("2. Palette")))
+                        .onClick(click -&gt; click.open(palette)))
+                .slot(14, Button.of(Items.named(Material.BOOK, text("3. Catalog")))
+                        .onClick(click -&gt; click.open(catalog)))
+                .slot(16, Button.of(Items.named(Material.MAP, text("4. Destinations"),
+                                text("Left: load file"), text("Right: favorites")))
+                        .onClick(click -&gt; {
+                            if (click.type() == ClickType.LEFT) destinations.open(click.player());
+                            else destinations.openCached(click.player(), List.of("Harbor", "Windmill"));
+                        }))
+                .slot(22, Button.close(Items.named(Material.BARRIER, text("Close"))))
+                .border(Button.of(Items.named(Material.BLUE_STAINED_GLASS_PANE, text(" "))))
+                .fill(Button.of(Items.named(Material.GRAY_STAINED_GLASS_PANE, text(" "))))
+                .build();
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage("Run /kguide in game.");
+                return true;
+            }
+            // An offline player or a cancelled inventory open leaves the Optional empty.
+            if (gui.open(player, home).isEmpty()) player.sendMessage(text("Could not open lessons."));
+            return true;
+        }
+
+        // Inspect a view from the console while the player keeps the menu open.
+        if (args.length != 2) return false;
+        if (!sender.hasPermission("kguide.admin")) {
+            sender.sendMessage("You need kguide.admin to inspect or close menus.");
+            return true;
+        }
+        Player player = getServer().getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player is offline.");
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("status")) {
+            // Useful from another plugin callback too. Read the inventory through the
+            // holder, but change its contents through Session to keep actions in sync.
+            gui.current(player).ifPresentOrElse(session -&gt; {
+                Menu menu = session.menu();
+                sender.sendMessage(text(session.getInventory().getViewers().size() + " viewer(s), "
+                        + menu.size() + " slots, " + menu.pageSize() + " entries per page, page "
+                        + (session.page() + 1) + "/" + menu.pages()));
+            }, () -&gt; sender.sendMessage(text("No lesson open.")));
+        } else if (args[0].equalsIgnoreCase("close")) {
+            gui.current(player).ifPresent(Session::close);
+        } else {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public void onDisable() {
+        if (gui != null) gui.close();
+    }
+}</pre>
+          </div></details>
+          <details><summary>Counter.java</summary><p>Left-click to add one and right-click to subtract one. Reset to hide the sponge.</p><div class="sample">
+            <div class="sample-head">Counter.java</div>
+            <pre tabindex="0">package com.example.kgui;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.Menu;
+import org.bukkit.Material;
+import org.bukkit.event.inventory.ClickType;
+
+import static net.kyori.adventure.text.Component.text;
+
+// Create one Counter per open. Sharing this instance would share the count too.
+final class Counter {
+    private static final int RESET = 15;
+    private int count;
+
+    Menu menu() {
+        Material icon = Items.material("COPPER_BULB", Material.REDSTONE_LAMP);
+        Button counter = Button.dynamic(session -&gt; Items.named(icon,
+                text(session.player().getName() + ": " + count),
+                text("Left: add one"), text("Right: subtract one")))
+                .onClick(click -&gt; {
+                    count += click.type() == ClickType.LEFT ? 1 : -1;
+                    click.refresh(); // Just the clicked slot.
+                    click.session().refresh(RESET); // The other icon depends on count too.
+                });
+
+        // A hidden button has no action until its renderer returns an item again.
+        Button reset = Button.dynamic(session -&gt; count == 0 ? null
+                : Items.named(Material.SPONGE, text("Reset to zero")))
+                .onClick(click -&gt; {
+                    count = 0;
+                    click.session().refresh(); // All dynamic and content slots.
+                });
+
+        return Menu.chest(text("Counter"), 3)
+                .slot(11, counter)
+                .slot(RESET, reset)
+                .slot(22, Button.close(Items.named(Material.BARRIER, text("Finish"))))
+                // Runs once, even on Escape. Defer inventory changes to the next tick.
+                .onClose(session -&gt; session.player().sendMessage(text("Final count: " + count)))
+                .build();
+    }
+}</pre>
+          </div></details>
+          <details><summary>Palette.java</summary><p>Turn the page, select purple and check the reported slot in chat.</p><div class="sample">
+            <div class="sample-head">Palette.java</div>
+            <pre tabindex="0">package com.example.kgui;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.Menu;
+import java.util.List;
+import org.bukkit.Material;
+
+import static net.kyori.adventure.text.Component.text;
+
+final class Palette {
+    static Menu menu() {
+        var colors = List.of(
+                color(Material.RED_WOOL, "Red"),
+                color(Material.ORANGE_WOOL, "Orange"),
+                color(Material.YELLOW_WOOL, "Yellow"),
+                color(Material.LIME_WOOL, "Lime"),
+                color(Material.BLUE_WOOL, "Blue"),
+                color(Material.PURPLE_WOOL, "Purple"));
+
+        // Custom controls can choose their own icons and visibility rules.
+        Button back = Button.dynamic(s -&gt; s.hasPrevious()
+                ? Items.named(Material.FEATHER, text("Back")) : null)
+                .onClick(click -&gt; click.session().previous());
+        Button forward = Button.dynamic(s -&gt; s.hasNext()
+                ? Items.named(Material.FEATHER, text("More colors")) : null)
+                .onClick(click -&gt; click.session().next());
+
+        return Menu.chest(text("Choose a color"), 3)
+                .contentSlots(10, 12, 14, 16) // Filled in reading order. Page two has two gaps.
+                .content(colors) // Copies the collection of ready-made buttons.
+                .slot(18, back)
+                .slot(26, forward)
+                .slot(22, Button.close(Items.named(Material.BARRIER, text("Cancel"))))
+                .border(Button.of(Items.named(Material.WHITE_STAINED_GLASS_PANE, text(" "))))
+                .build();
+    }
+
+    private static Button color(Material wool, String name) {
+        // Button.of snapshots the item. onClick returns a new button with the action.
+        return Button.of(Items.named(wool, text(name), text("Click to select")))
+                .onClick(click -&gt; {
+                    click.player().sendMessage(text("Selected " + name + " from slot " + click.slot()));
+                    click.close();
+                });
+    }
+}</pre>
+          </div></details>
+          <details><summary>Catalog.java</summary><p>Right-click the clock to jump to the last page. Left-click the hopper to filter down to five tickets.</p><div class="sample">
+            <div class="sample-head">Catalog.java</div>
+            <pre tabindex="0">package com.example.kgui;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.Menu;
+import org.bukkit.Material;
+import org.bukkit.event.inventory.ClickType;
+
+import static net.kyori.adventure.text.Component.text;
+
+final class Catalog {
+    private static final int TOTAL = 10_000;
+
+    static Menu menu() {
+        Button page = Button.dynamic(s -&gt; Items.named(Material.CLOCK,
+                text("Page " + (s.page() + 1) + " of " + s.menu().pages()),
+                text("Left: first page"), text("Right: last page")))
+                .onClick(click -&gt; {
+                    var session = click.session();
+                    int last = session.menu().pages() - 1;
+                    // goTo returns false for the current page or an invalid index.
+                    session.goTo(click.type() == ClickType.LEFT ? 0 : last);
+                });
+
+        Button filter = Button.of(Items.named(Material.HOPPER, text("Filter"),
+                text("Left: first five"), text("Right: show all")))
+                .onClick(click -&gt; {
+                    int size = click.type() == ClickType.LEFT ? 5 : TOTAL;
+                    // Replaces only this viewer's entries and clamps the current page.
+                    click.session().content(size, Catalog::ticket);
+                });
+
+        return Menu.layout(text("Ticket catalog"),
+                        ".*******.",
+                        ".*******.",
+                        "&lt;.f.p.x.&gt;")
+                .bind('&lt;', Button.previous(Items.named(Material.ARROW, text("Previous"))))
+                .bind('&gt;', Button.next(Items.named(Material.ARROW, text("Next"))))
+                .bind('p', page)
+                .bind('f', filter)
+                .bind('x', Button.close(Items.named(Material.BARRIER, text("Close"))))
+                .content(TOTAL, Catalog::ticket)
+                .build();
+    }
+
+    // The index is global. The second page starts at index 14. Keep this cheap
+    // because the factory runs again when a visible entry refreshes.
+    private static Button ticket(int index) {
+        String name = "Ticket #" + (index + 1);
+        return Button.of(Items.named(Material.PAPER, text(name)))
+                .onClick(click -&gt; click.player().sendMessage(text(name)));
+    }
+}</pre>
+          </div></details>
+          <details><summary>Destinations.java</summary><p>Left-click the map to read the file. Right-click to open favorites from the same template.</p><div class="sample">
+            <div class="sample-head">Destinations.java</div>
+            <pre tabindex="0">package com.example.kgui;
+
+import dev.kwlew.kgui.Button;
+import dev.kwlew.kgui.Items;
+import dev.kwlew.kgui.KGui;
+import dev.kwlew.kgui.Menu;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import static net.kyori.adventure.text.Component.text;
+
+final class Destinations {
+    private final JavaPlugin plugin;
+    private final KGui gui;
+    private final Menu layout;
+    private final Menu loading;
+
+    Destinations(JavaPlugin plugin, KGui gui) {
+        this.plugin = plugin;
+        this.gui = gui;
+        layout = Menu.layout(text("Destinations"),
+                        "..*****..",
+                        "&lt;...x...&gt;")
+                .bind('&lt;', Button.previous(Items.named(Material.ARROW, text("Previous"))))
+                .bind('&gt;', Button.next(Items.named(Material.ARROW, text("Next"))))
+                .bind('x', Button.close(Items.named(Material.BARRIER, text("Close"))))
+                .build();
+        // withContent creates a new menu. Keep the original layout for later opens.
+        loading = layout.withContent(List.of(message("Loading destinations...")));
+    }
+
+    void open(Player player) {
+        Path file = plugin.getDataFolder().toPath().resolve("destinations.txt");
+        var scheduler = plugin.getServer().getScheduler();
+        gui.open(player, loading).ifPresent(session -&gt; {
+            scheduler.runTaskAsynchronously(plugin, () -&gt; {
+                // Only file I/O and plain Java data on the worker thread.
+                try {
+                    var names = Files.readAllLines(file).stream()
+                            .map(String::strip).filter(name -&gt; !name.isEmpty()).toList();
+                    scheduler.runTask(plugin, () -&gt; {
+                        // The player may have closed this view and opened another.
+                        if (!session.isOpen()) return;
+                        if (names.isEmpty()) {
+                            session.content(List.of(message("No destinations found")));
+                            return;
+                        }
+                        session.content(names.size(), index -&gt; destination(names.get(index)));
+                    });
+                } catch (IOException error) {
+                    scheduler.runTask(plugin, () -&gt; {
+                        plugin.getLogger().warning("Cannot read " + file + ": " + error.getMessage());
+                        if (session.isOpen()) session.content(List.of(message("Could not load file")));
+                    });
+                }
+            });
+        });
+    }
+
+    // If data is already available, skip the loading screen and reuse the same layout.
+    void openCached(Player player, List&lt;String&gt; results) {
+        var names = List.copyOf(results);
+        gui.open(player, layout.withContent(names.size(), index -&gt; destination(names.get(index))));
+    }
+
+    private static Button message(String label) {
+        return Button.of(Items.named(Material.PAPER, text(label)));
+    }
+
+    private static Button destination(String name) {
+        return Button.of(Items.named(Material.MAP, text(name)))
+                .onClick(click -&gt; click.player().sendMessage(text("Selected " + name)));
+    }
+}</pre>
+          </div></details>
+          <details><summary>plugin.yml</summary><div class="sample">
+            <div class="sample-head">src/main/resources/plugin.yml</div>
+            <pre tabindex="0">name: KGuiExamples
+version: '1.0.0'
+main: com.example.kgui.ExamplesPlugin
+api-version: '1.17'
+commands:
+  kguide:
+    description: Open the kGUI lessons or inspect your current session
+    usage: /kguide [status|close &lt;player&gt;]
+permissions:
+  kguide.admin:
+    description: Inspect or close another player's lesson
+    default: op</pre>
+          </div></details>
+          <details><summary>destinations.txt</summary><div class="sample">
+            <div class="sample-head">src/main/resources/destinations.txt</div>
+            <pre tabindex="0">Harbor
+Market square
+Observatory
+Birch grove
+Windmill
+Lighthouse
+Hilltop garden</pre>
+          </div></details>
+          <p>The example plugin copies the destinations file on first launch. Edit <code>plugins/KGuiExamples/destinations.txt</code> and reopen the map to see changes. From the console, use <code>kguide status Alex</code> to inspect an open lesson and <code>kguide close Alex</code> to close it. Replace Alex with the player name. The example grants <code>kguide.admin</code> to operators by default.</p>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="errors" aria-labelledby="errors-title">
+        <div class="doc-head"><h2 id="errors-title">Troubleshooting</h2></div>
+        <div class="doc-body">
+          <dl>
+            <dt>The server cannot find a kGUI class</dt>
+            <dd>Check that the deployed JAR contains the relocated library classes. Use the shaded artifact and keep the correct package in your Java imports.</dd>
+            <dt>The menu never opens</dt>
+            <dd>Check the command declaration, player status and other plugins that may cancel inventory opens. Inspect the optional returned by <code>open</code>.</dd>
+            <dt>“Expected 9 slots” or “Expected 1–6 rows”</dt>
+            <dd>Count every character, including spaces. Use dots for empty positions. Each row must have exactly nine Java string units.</dd>
+            <dt>“Unbound symbol” or “Reserved or unused symbol”</dt>
+            <dd>Bind every custom character in the pattern. Remove bindings for absent symbols, dots and stars.</dd>
+            <dt>“Slot already assigned” or <code>IndexOutOfBoundsException</code></dt>
+            <dd>Reserve each position once before adding the border. For three rows, valid indices are 0 through 26.</dd>
+            <dt>“Content requires at least one content slot”</dt>
+            <dd>Add stars or <code>contentSlots(...)</code>. Use a nonnegative size, a non-null factory and non-null buttons. A size of zero clears entries.</dd>
+            <dt>The icon stays stale</dt>
+            <dd>Keep the result of <code>onClick</code>. Use a dynamic renderer for changing state and refresh all affected positions. Changes to an original stack cannot update a snapshot.</dd>
+            <dt>Clicks disappear during frequent updates</dt>
+            <dd>A full refresh invalidates a pending action even when the icon compares equal. Update only the slots that changed and avoid refreshing every tick.</dd>
+            <dt>Two players see the same counter</dt>
+            <dd>Inspect captured mutable objects. Build fresh state per open or key persistent state by player UUID.</dd>
+            <dt>A background task changes the wrong view</dt>
+            <dd>Capture the original session and test <code>isOpen()</code> on the server thread. Discard obsolete requests.</dd>
+          </dl>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      <section class="doc-section" id="compatibility" aria-labelledby="compatibility-title">
+        <div class="doc-head"><h2 id="compatibility-title">Compatibility and source</h2></div>
+        <div class="doc-body">
+          <p>kGUI targets Paper 1.17.1 and later with Adventure and the Bukkit main-thread scheduler. It uses Java 16 bytecode. Run the Java version required by your server. Plain Spigot and Folia are unsupported.</p>
+          <p>Version 1.0.0 passed API linkage checks against Paper 1.17.1, 1.18.2, 1.19.4, 1.20.4, 1.20.6, 1.21.1, 1.21.11, 26.1.2, 26.2 and 26.3. These checks cover binary references. Live gameplay on those versions remains unverified.</p>
+          <p>For exact signatures see the <a href="https://javadoc.io/doc/dev.kwlew/kgui/1.0.0">1.0.0 Javadoc</a> or inspect the <a href="https://github.com/kwlew/kGUI/tree/v1.0.0/src/main/java/dev/kwlew/kgui">tagged Java sources</a>. To build the library from its repository, use JDK 25 and the included wrapper.</p>
+          <div class="sample">
+            <div class="sample-head">Library repository · shell</div>
+            <pre tabindex="0">./gradlew clean build -PreleaseVersion=1.0.0</pre>
+          </div>
+          <p>The library, source and Javadoc JARs appear in <code>build/libs/</code>. To check another Paper version, set <code>PAPER_CP</code> to its API JAR and dependencies on the classpath, then run the included checker.</p>
+          <div class="sample">
+            <div class="sample-head">API linkage check · shell</div>
+            <pre tabindex="0">java -cp "$PAPER_CP" tools/CheckLinks.java build/libs/kgui-1.0.0.jar</pre>
+          </div>
+        </div>
+        <a class="contents-link" href="#contents">Back to contents ↑</a>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-left">
+      <span>&copy; 2026 kwlew.dev</span>
+      <span>Fortaleza, BR</span>
+    </div>
+    <div class="site-footer-left">
+      <span><a href="/">Home</a></span>
+      <span><a href="/achievements.html">Record</a></span>
+      <span><a href="https://github.com/kwlew/kwlew.github.io" target="_blank" rel="noopener noreferrer">Source &#8599;</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/particles.js?v=5"></script>
+</body>
+</html>

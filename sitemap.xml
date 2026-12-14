@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kwlew.dev/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -38,6 +38,16 @@
   <url>
     <loc>https://kwlew.dev/docs/kmoney.html</loc>
     <lastmod>2026-06-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kwlew.dev/plugins/kgui.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kwlew.dev/docs/kgui.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
