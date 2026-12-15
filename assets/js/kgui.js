@@ -149,7 +149,7 @@ if (lookup) {
     }
     lookup.querySelector('output').textContent = count
       ? `${count} ${count === 1 ? 'entry' : 'entries'}`
-      : 'No matches. Try a shorter term such as page or close.';
+      : lookup.dataset.empty || 'No matches. Try a shorter term such as page or close.';
   }
   function revealEntry() {
     const target = document.getElementById(location.hash.slice(1));

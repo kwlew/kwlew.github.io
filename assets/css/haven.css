@@ -1,0 +1,59 @@
+#journal-demo {
+  --pane: #493121;
+  --trim: #915d30;
+  --light: #ffd88e;
+  --bed: #ed8735;
+  scroll-margin-top: 96px;
+}
+#journal-demo[data-theme=grove] {
+  --pane: #223e2b;
+  --trim: #588046;
+  --light: #caed9a;
+  --bed: #89bf49;
+}
+#journal-demo[data-theme=moonrise] {
+  --pane: #212e50;
+  --trim: #496aa2;
+  --light: #92d9ff;
+  --bed: #a57bdc;
+}
+.presets:not([hidden]) {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+#journal-demo button {
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-secondary);
+  background: var(--c-surface);
+  font: 500 var(--fs-sm) var(--font-mono);
+  padding: 0;
+}
+.presets button { flex: 1; min-height: 36px; }
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0,1fr));
+  gap: clamp(2px, .35vw, 5px);
+}
+.journal-grid > * {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  background: var(--pane);
+  border: 1px solid var(--trim);
+  box-shadow: inset 0 0 0 3px #0003;
+}
+.journal-grid .empty { background: #292826; border-color: #464541; }
+.journal-grid .lit { background: var(--trim); border-color: var(--light); }
+.journal-grid svg { width: 86%; max-height: 100%; }
+#journal-demo button:is(:hover,[aria-pressed=true]) {
+  border-color: var(--light);
+  color: var(--light);
+  background: var(--pane);
+}
+#journal-demo .reopen { grid-column: 1/-1; aspect-ratio: 3/1; }
+#journal-demo #slot-code { color: var(--light); }
+#journal-demo #slot-hint { min-height: 4.8em; }
+#journal-demo [data-selected] { border-color: var(--light); background: var(--pane); }

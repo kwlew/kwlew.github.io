@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Haven plugin documentation: installation, commands, permissions, configuration, sounds, messages, PlaceholderAPI placeholders and storage." />
+  <meta name="description" content="Learn Haven 1.3.0 with an interactive home journal, commands, sharing, safe travel, permissions and copyable Paper server settings." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/docs/haven.html" />
   <link rel="canonical" href="https://kwlew.dev/docs/haven.html" />
   <meta property="og:title"            content="Haven Docs &bull; kwlew.dev" />
-  <meta property="og:description"      content="Haven plugin documentation: commands, permissions, configuration and placeholders." />
+  <meta property="og:description"      content="Learn Haven 1.3.0 with an interactive home journal, commands, sharing, safe travel, permissions and copyable Paper server settings." />
   <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
   <meta name="twitter:card"            content="summary_large_image" />
   <meta name="twitter:title"           content="Haven Docs • kwlew.dev" />
-  <meta name="twitter:description"     content="Haven plugin documentation: commands, permissions, configuration and placeholders." />
+  <meta name="twitter:description"     content="Learn Haven 1.3.0 with an interactive home journal, commands, sharing, safe travel, permissions and copyable Paper server settings." />
   <meta name="twitter:image"           content="https://kwlew.dev/assets/images/og-image.png?v=2" />
   <meta name="theme-color" content="#0e0d0b" />
   <title>Haven Docs &bull; kwlew.dev</title>
@@ -22,6 +22,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css?v=37">
+  <link rel="stylesheet" href="/assets/css/kgui.css?v=2">
+  <link rel="stylesheet" href="/assets/css/haven.css?v=1">
+  <script defer src="/assets/js/kgui.js?v=3"></script>
+  <script defer src="/assets/js/haven.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,180 +49,355 @@
 
   <main class="wrap page" id="main">
 
-    <!-- ===== HERO ===== -->
-    <section class="page-hero page-hero--solo" aria-label="Introduction">
+    <section class="page-hero" aria-label="Introduction">
       <div>
-        <p class="kicker">Documentation / Haven</p>
+        <p class="kicker">Documentation / <a href="/plugins/haven.html">Haven 1.3.0</a></p>
         <h1 class="page-title page-title--name vt-haven">Haven Docs</h1>
-        <p class="hero-sub">Installation, commands, permissions, configuration, sounds, messages, placeholders and storage.</p>
+        <p class="hero-sub">Save your cottage, invite a friend and find your way home. Try the journal here, then follow the same steps on your Paper server.</p>
         <div class="hero-actions">
-          <a class="btn secondary" href="/plugins/haven.html">
-            <span>Plugin page</span>
-            <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
-          </a>
-          <a class="btn secondary" href="https://github.com/kwlew/Haven" target="_blank" rel="noopener noreferrer">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.43 7.86 10.96.57.1.78-.25.78-.56 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.54-3.88-1.54-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.2-3.07-.12-.3-.52-1.52.12-3.17 0 0 .98-.31 3.2 1.17a11.1 11.1 0 0 1 2.92-.39c.99 0 2 .13 2.92.39 2.22-1.48 3.2-1.17 3.2-1.17.64 1.65.24 2.87.12 3.17.75.8 1.2 1.82 1.2 3.07 0 4.4-2.69 5.37-5.25 5.65.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.2.67.79.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            <span>Source</span>
-          </a>
+          <a class="btn" href="#start">Start here</a>
+          <a class="btn secondary" href="/docs/haven-commands.html">Command reference</a>
+          <a class="btn secondary" href="#install">Install</a>
         </div>
       </div>
+      <figure class="slot-demo" id="journal-demo" data-theme="hearth">
+        <figcaption>Try the home journal</figcaption>
+        <div class="presets" role="group" aria-label="Preview a theme" hidden>
+          <button aria-pressed="true">Hearth</button><button aria-pressed="false">Grove</button><button aria-pressed="false">Moonrise</button>
+        </div>
+        <div class="journal-grid" role="group" aria-label="Journal preview"></div>
+        <output id="slot-code">/homes</output>
+        <p id="slot-hint" aria-live="polite">Select a home to see its travel command. The head is a friend’s shared home.</p>
+        <noscript><a href="#journal">Read the journal controls</a></noscript>
+      </figure>
     </section>
-
     <div class="doc">
-      <nav class="doc-nav" aria-label="Contents">
+      <nav id="contents" class="doc-nav" aria-label="Contents">
         <span class="doc-nav-title">Contents</span>
         <ol>
-          <li><a href="#install">Install</a></li>
+          <li><a href="#start">Your first home</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#journal">Read the journal</a></li>
           <li><a href="#commands">Commands</a></li>
+          <li><a href="#sharing">Share a home</a></li>
+          <li><a href="#travel">Teleport safety</a></li>
           <li><a href="#permissions">Permissions</a></li>
-          <li><a href="#configuration">config.yml</a></li>
+          <li><a href="#configuration">Server settings</a></li>
+          <li><a href="#themes">Journal themes</a></li>
+          <li><a href="#messages">Messages and colors</a></li>
           <li><a href="#sounds">Sounds</a></li>
-          <li><a href="#messages">messages.yml</a></li>
           <li><a href="#placeholders">PlaceholderAPI</a></li>
-          <li><a href="#storage">Storage</a></li>
+          <li><a href="#storage">Storage and upgrades</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="/docs/haven-commands.html">Find a command →</a></li>
         </ol>
       </nav>
-
       <div class="doc-main">
-      <section class="doc-section" id="install" aria-labelledby="install-title">
-        <div class="doc-head"><h2 id="install-title">Install</h2></div>
-        <div class="doc-body">
-          <ol class="page-list">
-            <li>Drop <code>Haven-&lt;version&gt;.jar</code> into <code>plugins/</code>.</li>
-            <li>Start the server. <code>config.yml</code> and <code>messages.yml</code> are generated on first run.</li>
-            <li>Grant any additional permissions you need. The basic commands are available to everyone by default.</li>
-          </ol>
-          <p>Runs on Paper 1.18.2 through 26.3: Java 17 for 1.18 to 1.19, Java 21 for 1.20 to 1.21.11, Java 25 for 26.1 to 26.3. PlaceholderAPI is optional.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="commands" aria-labelledby="commands-title">
-        <div class="doc-head"><h2 id="commands-title">Commands</h2></div>
-        <div class="doc-body">
-          <div class="panel">
-            <table class="cmd-table">
-              <thead>
-                <tr><th>Command</th><th>Description</th><th>Permission</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>/sethome [name]</td><td>Saves a home at your location. Defaults to <code>home</code>. Run it again to confirm an overwrite.</td><td><code>haven.sethome</code></td></tr>
-                <tr><td>/home [name]</td><td>Teleports to a home. With no name, it uses a home called <code>home</code>, your only home, or shows your home list.</td><td><code>haven.home</code></td></tr>
-                <tr><td>/delhome &lt;name&gt;</td><td>Deletes a home and shows its coordinates. Alias: <code>/removehome</code>.</td><td><code>haven.delhome</code></td></tr>
-                <tr><td>/homes</td><td>Lists your homes, grouped by world. Click a name to teleport. Alias: <code>/listhomes</code>.</td><td><code>haven.homes</code></td></tr>
-                <tr><td>/haven reload</td><td>Reloads <code>config.yml</code> and <code>messages.yml</code>.</td><td><code>haven.admin.reload</code></td></tr>
-              </tbody>
-            </table>
+        <section class="doc-section" id="start" aria-labelledby="start-title">
+          <div class="doc-head"><h2 id="start-title">Your first home</h2></div>
+          <div class="doc-body">
+            <p>A home is a saved position and facing direction. Stand inside your cottage on a solid floor, face the door and type the first command in Minecraft chat.</p>
+            <ol class="lesson-flow"><li><b>/sethome cottage</b>Save where you stand.</li><li><b>/homes</b>Find the spruce log.</li><li><b>Click the log</b>Stay still for three seconds.</li><li><b>Welcome home</b>You arrive facing the door.</li></ol>
+            <p>Walk outside before trying the return trip. Prefer chat? Type <code>/home cottage</code>. After a successful trip the default cooldown is ten seconds.</p>
+            <p>If the journal is empty, click the sapling and then the suggestion in chat. Add a name and send it. The first save includes a clickable <strong>View /homes</strong> shortcut.</p>
+            <p>Names can contain 1–16 English letters, numbers, hyphens or underscores. <code>Cottage</code> and <code>cottage</code> refer to the same home.</p>
           </div>
-          <p>Home names must be 1 to 16 characters long and can contain English letters, digits, <code>-</code> and <code>_</code>. Names are case insensitive.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
-        <div class="doc-head"><h2 id="permissions-title">Permissions</h2></div>
-        <div class="doc-body">
-          <div class="panel">
-            <table class="cmd-table">
-              <thead>
-                <tr><th>Node</th><th>Description</th><th>Default</th></tr>
-              </thead>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="install" aria-labelledby="install-title">
+          <div class="doc-head"><h2 id="install-title">Installation</h2></div>
+          <div class="doc-body">
+            <p>Already playing on a server that has Haven? Skip to the <a href="#journal">journal</a>. Server owners need a Paper server and the Haven plugin file. The <a href="https://github.com/kwlew/Haven">Haven repository</a> includes the source and build instructions. <a href="/docs/kgui.html">kGUI</a> comes inside Haven. PlaceholderAPI is optional.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Paper version</th><th>Java version</th></tr></thead>
               <tbody>
-                <tr><td>haven.home</td><td>Use <code>/home</code></td><td><span class="perm-default everyone">everyone</span></td></tr>
-                <tr><td>haven.sethome</td><td>Use <code>/sethome</code></td><td><span class="perm-default everyone">everyone</span></td></tr>
-                <tr><td>haven.delhome</td><td>Use <code>/delhome</code></td><td><span class="perm-default everyone">everyone</span></td></tr>
-                <tr><td>haven.homes</td><td>Use <code>/homes</code></td><td><span class="perm-default everyone">everyone</span></td></tr>
-                <tr><td>haven.homes.&lt;n&gt;</td><td>Sets the home limit to <code>&lt;n&gt;</code>. Highest granted value wins.</td><td>none</td></tr>
-                <tr><td>haven.homes.unlimited</td><td>Removes the home limit</td><td><span class="perm-default op">op</span></td></tr>
-                <tr><td>haven.bypass.warmup</td><td>Teleport instantly</td><td><span class="perm-default op">op</span></td></tr>
-                <tr><td>haven.bypass.cooldown</td><td>Teleport without waiting</td><td><span class="perm-default op">op</span></td></tr>
-                <tr><td>haven.admin.reload</td><td>Use <code>/haven reload</code></td><td><span class="perm-default op">op</span></td></tr>
+                <tr><td>1.17.1 through 1.19</td><td>17</td></tr>
+                <tr><td>1.20 through 1.21.11</td><td>21</td></tr>
+                <tr><td>26.1 through 26.3</td><td>25</td></tr>
               </tbody>
-            </table>
-          </div>
-          <p>For example, give members <code>haven.homes.5</code> and donors <code>haven.homes.15</code>. Players without a limit permission use <code>homes.default-limit</code> from the config. If you lower a player's limit, their existing homes remain available; they cannot create another home until they are below the new limit.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="configuration" aria-labelledby="configuration-title">
-        <div class="doc-head"><h2 id="configuration-title">config.yml</h2></div>
-        <div class="doc-body">
-          <p>Covers home limits, the warmup and cooldown, storage, and sounds. Every option is commented in the generated file. The defaults:</p>
-          <pre>homes:
-      default-limit: 3              # limit without any haven.homes.&lt;n&gt;
-      confirm-timeout-seconds: 15   # how long a /sethome overwrite stays confirmable
-
-    teleport:
-      warmup-seconds: 3             # 0 for instant; bypass with haven.bypass.warmup
-      cooldown-seconds: 10          # 0 to disable; bypass with haven.bypass.cooldown
-      cancel-on-move: true          # moving to another block cancels the warmup
-      cancel-on-damage: true        # fully absorbed damage does not count
-
-    storage:
-      shutdown-timeout-seconds: 10  # how long shutdown waits for pending writes
-
-    sounds:
-      enabled: true                 # master switch for every sound</pre>
-          <p>Homes store their world by name, which keeps the files readable and hand-editable. Renaming or deleting a world orphans the homes saved in it: they stay on disk, and <code>/home</code> reports the world as missing instead of sending the player somewhere else.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="sounds" aria-labelledby="sounds-title">
-        <div class="doc-head"><h2 id="sounds-title">Sounds</h2></div>
-        <div class="doc-body">
-          <p>Each sound event has a namespaced <code>key</code>, <code>volume</code>, <code>pitch</code> and <code>source</code>. Custom resource pack sounds work too. Set a <code>key</code> to <code>""</code> to silence one event, or set <code>sounds.enabled: false</code> to turn off all sounds.</p>
-          <div class="panel">
-            <table class="cmd-table">
-              <thead>
-                <tr><th>Event</th><th>Plays when</th></tr>
-              </thead>
+            </table></div>
+            <ol class="steps">
+              <li>Stop the server and back up <code>plugins/Haven/</code> if you are upgrading.</li>
+              <li>Put <code>Haven-1.3.0.jar</code> in the server’s <code>plugins/</code> folder. Remove any older Haven JAR.</li>
+              <li>Start Paper. Look for <strong>Haven enabled!</strong> in the console. Check that <code>plugins/Haven/</code> contains the three files below.</li>
+              <li>Join as a regular player and run <code>/haven help</code>. Operators bypass the normal limits and countdown by default.</li>
+            </ol>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>File</th><th>What to change</th></tr></thead>
               <tbody>
-                <tr><td>home-set</td><td>A home was saved or moved</td></tr>
-                <tr><td>home-deleted</td><td>A home was deleted</td></tr>
-                <tr><td>warmup-tick</td><td>Once a second while a teleport warmup counts down</td></tr>
-                <tr><td>teleport-success</td><td>The teleport landed</td></tr>
-                <tr><td>teleport-cancelled</td><td>The warmup was interrupted by moving or taking damage</td></tr>
-                <tr><td>denied</td><td>A command was refused: limit reached, on cooldown, or no such home</td></tr>
+                <tr><td><a href="#configuration">config.yml</a></td><td>Limits, worlds, teleport rules, sharing, updates and sounds.</td></tr>
+                <tr><td><a href="#themes">themes.yml</a></td><td>Journal layout, materials and colors.</td></tr>
+                <tr><td><a href="#messages">messages.yml</a></td><td>Chat replies, menu labels, hover text and countdowns.</td></tr>
               </tbody>
-            </table>
+            </table></div>
+            <p>Use spaces for indentation. Edit the existing section in each file so you have only one copy of each key. Save, then run <code>/haven reload</code>. Leave <code>config-version</code> alone.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="messages" aria-labelledby="messages-title">
-        <div class="doc-head"><h2 id="messages-title">messages.yml</h2></div>
-        <div class="doc-body">
-          <p>Command and teleport feedback lives in <code>messages.yml</code> in <a href="https://docs.advntr.dev/minimessage/format.html" target="_blank" rel="noopener noreferrer">MiniMessage</a> format. Setting a message to <code>""</code> silences it. Run <code>/haven reload</code> to apply changes without restarting. Bukkit handles command permission denials before Haven receives the command.</p>
-        </div>
-      </section>
-
-      <section class="doc-section" id="placeholders" aria-labelledby="placeholders-title">
-        <div class="doc-head"><h2 id="placeholders-title">PlaceholderAPI</h2></div>
-        <div class="doc-body">
-          <p>Install a PlaceholderAPI build compatible with your Paper version to use these placeholders. The player must be online.</p>
-          <div class="panel">
-            <table class="cmd-table">
-              <thead>
-                <tr><th>Placeholder</th><th>Result</th></tr>
-              </thead>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="journal" aria-labelledby="journal-title">
+          <div class="doc-head"><h2 id="journal-title">Read the journal</h2></div>
+          <div class="doc-body">
+            <p>Open <code>/homes</code> and hover over a personal home to check its world and coordinates. Left-click or right-click to visit. The default layout shows up to 28 destinations per page.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Hearth icon</th><th>What it does</th></tr></thead>
               <tbody>
-                <tr><td>%haven_homes_used%</td><td>Homes currently saved</td></tr>
-                <tr><td>%haven_homes_max%</td><td>Their limit (<code>&infin;</code> when unlimited)</td></tr>
-                <tr><td>%haven_homes_free%</td><td>Remaining slots</td></tr>
-                <tr><td>%haven_homes_list%</td><td>Comma-separated home names</td></tr>
+                <tr><td>Book and quill</td><td>Show clickable command help.</td></tr>
+                <tr><td>Compass · bed · honeycomb</td><td>Filter all, personal or shared homes. If there is only one category, the campfire opens help.</td></tr>
+                <tr><td>Spruce log · wheat · pickaxe</td><td>Visit cottage, farm or mine. A home can have its own icon.</td></tr>
+                <tr><td>Player head</td><td>Travel to a shared home after Haven checks access.</td></tr>
+                <tr><td>Gray glass</td><td>An unused space labelled “Empty...”. Check the book for your actual limit.</td></tr>
+                <tr><td>Barrier · iron bars</td><td>The world is unavailable or travel is blocked.</td></tr>
+                <tr><td>Arrows · book</td><td>Turn pages or refresh the journal. The book shows counts and your page.</td></tr>
+                <tr><td>Spruce door</td><td>Close the journal.</td></tr>
               </tbody>
-            </table>
+            </table></div>
+            <p>Type <code>/homes list</code> for a clickable chat list. It works even when the server has turned the menu off.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="doc-section" id="storage" aria-labelledby="storage-title">
-        <div class="doc-head"><h2 id="storage-title">Storage</h2></div>
-        <div class="doc-body">
-          <p>Haven stores one YAML file per player in <code>plugins/Haven/homes/&lt;uuid&gt;.yml</code>. You can edit these files while the server is stopped. Writes run on a background thread and are atomic, so a crash during a save cannot truncate a player's homes.</p>
-        </div>
-      </section>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="commands" aria-labelledby="commands-title">
+          <div class="doc-head"><h2 id="commands-title">Commands</h2></div>
+          <div class="doc-body">
+            <p>Choose a command to see its arguments, permission and a working example in the <a href="/docs/haven-commands.html">searchable reference</a>.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Task</th><th>Commands</th></tr></thead>
+              <tbody>
+                <tr><td>Save and visit</td><td><a href="/docs/haven-commands.html#sethome">/sethome</a> · <a href="/docs/haven-commands.html#home">/home</a> · <a href="/docs/haven-commands.html#homes">/homes</a></td></tr>
+                <tr><td>Manage homes</td><td><a href="/docs/haven-commands.html#movehome">/movehome</a> · <a href="/docs/haven-commands.html#renamehome">/renamehome</a> · <a href="/docs/haven-commands.html#delhome">/delhome</a></td></tr>
+                <tr><td>Share with friends</td><td><a href="/docs/haven-commands.html#sharehome">/sharehome</a> · <a href="/docs/haven-commands.html#unsharehome">/unsharehome</a></td></tr>
+                <tr><td>Journal and help</td><td><a href="/docs/haven-commands.html#haven">/haven</a> · <a href="/docs/haven-commands.html#haven-help">/haven help</a></td></tr>
+                <tr><td>Server administration</td><td><a href="/docs/haven-commands.html#haven-version">/haven version</a> · <a href="/docs/haven-commands.html#haven-reload">/haven reload</a> · <a href="/docs/haven-commands.html#haven-homes">/haven homes</a> · <a href="/docs/haven-commands.html#haven-tp">/haven tp</a> · <a href="/docs/haven-commands.html#haven-delhome">/haven delhome</a></td></tr>
+              </tbody>
+            </table></div>
+            <p>To move your cottage, stand at the new spot and run <code>/movehome cottage</code>. This updates it immediately. Using <code>/sethome cottage</code> on an existing home asks you to repeat the command. To change only the name, use <code>/renamehome cottage cabin</code>.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="sharing" aria-labelledby="sharing-title">
+          <div class="doc-head"><h2 id="sharing-title">Share a home</h2></div>
+          <div class="doc-body">
+            <p>Alex wants Sam to visit the cottage. Sam must have joined the server at least once. Each player runs their own line.</p>
+            <div class="sample"><div class="sample-head">Alex · invite Sam</div><pre>/sharehome cottage Sam</pre></div>
+            <div class="sample"><div class="sample-head">Sam · visit Alex</div><pre>/home Alex:cottage</pre></div>
+            <p>The colon joins the owner’s name to the home name. Alex can be offline when Sam visits. Shared homes take no personal slots and use the visitor’s travel rules.</p>
+            <p>Alex can check the guest list with <code>/sharehome cottage</code> and revoke Sam’s access with <code>/unsharehome cottage Sam</code>. Moving or renaming a home keeps its guest list.</p>
+            <p>If Alex moves the cottage while Sam is travelling, Sam stays put and can retry immediately. Renaming, overwriting or deleting the destination also cancels pending trips. Revoking one guest’s access affects only that guest.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="travel" aria-labelledby="travel-title">
+          <div class="doc-head"><h2 id="travel-title">Teleport safety</h2></div>
+          <div class="doc-body">
+            <ol class="lesson-flow"><li><b>Look up</b>Check the destination and access.</li><li><b>Warm up</b>Stand still while the timer runs.</li><li><b>Land safely</b>Check the floor and room to stand.</li><li><b>Cool down</b>Wait before travelling again.</li></ol>
+            <p>During travel you can read your home list. Wait until the trip ends before saving, moving, deleting, renaming or changing guests. A second trip cannot start while the first is pending.</p>
+            <p>Moving to a different block or taking damage cancels the default countdown. Fully absorbed damage leaves it running. Set either timer to zero to disable it. Cancelled trips cost no cooldown. Leaving clears your trip and any outstanding confirmations. Pending commands do not resume after a restart.</p>
+            <p>If the saved spot is blocked or dangerous, Haven searches nearby for a safe landing. It leaves the saved coordinates alone. If it finds no safe spot, travel stops. Creative and spectator players skip this check.</p>
+            <div class="sample"><div class="sample-head">config.yml · default travel settings</div><pre>teleport:
+  warmup-seconds: 3
+  cooldown-seconds: 10
+  cancel-on-move: true
+  cancel-on-damage: true
+  safe-teleport:
+    enabled: true
+    search-radius: 3
+    search-height: 4</pre></div>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
+          <div class="doc-head"><h2 id="permissions-title">Permissions</h2></div>
+          <div class="doc-body">
+            <p>Your permissions plugin controls which actions each rank can use. An operator (op) has extra permissions by default. Give members <code>haven.homes.5</code> for five personal homes. The highest granted number wins. Players without a numeric permission use <code>homes.default-limit</code>, which starts at three.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Permission</th><th>Default</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>haven.home</td><td>everyone</td><td>Use /home</td></tr>
+                <tr><td>haven.sethome</td><td>everyone</td><td>Use /sethome and /movehome</td></tr>
+                <tr><td>haven.delhome</td><td>everyone</td><td>Use /delhome</td></tr>
+                <tr><td>haven.renamehome</td><td>everyone</td><td>Use /renamehome</td></tr>
+                <tr><td>haven.homes</td><td>everyone</td><td>Use /homes</td></tr>
+                <tr><td>haven.share</td><td>everyone</td><td>Use /sharehome and /unsharehome</td></tr>
+                <tr><td>haven.gui</td><td>everyone</td><td>Open the homes menu from /homes and /haven (only when gui.enabled is on)</td></tr>
+                <tr><td>haven.homes.&lt;n&gt;</td><td>None</td><td>Sets the home limit to &lt;n&gt;. Highest granted value wins.</td></tr>
+                <tr><td>haven.homes.unlimited</td><td>op</td><td>Removes the home limit, including per-world limits</td></tr>
+                <tr><td>haven.bypass.worlds</td><td>op</td><td>Ignore worlds.disabled, worlds.block-teleport and worlds.limits</td></tr>
+                <tr><td>haven.bypass.warmup</td><td>op</td><td>Teleport instantly</td></tr>
+                <tr><td>haven.bypass.cooldown</td><td>op</td><td>Teleport without waiting</td></tr>
+                <tr><td>haven.admin</td><td>op</td><td>Grants every haven.admin.* permission below</td></tr>
+                <tr><td>haven.admin.reload</td><td>op</td><td>Use /haven reload</td></tr>
+                <tr><td>haven.admin.update</td><td>op</td><td>Receive update notifications</td></tr>
+                <tr><td>haven.admin.homes</td><td>op</td><td>Use /haven homes</td></tr>
+                <tr><td>haven.admin.tp</td><td>op</td><td>Use /haven tp</td></tr>
+                <tr><td>haven.admin.delhome</td><td>op</td><td>Use /haven delhome</td></tr>
+                <tr><td>haven.admin.version</td><td>op</td><td>Use /haven version</td></tr>
+              </tbody>
+            </table></div>
+            <p>Lowering a limit keeps existing homes. Players can move them, but must drop below the limit to create another.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="configuration" aria-labelledby="configuration-title">
+          <div class="doc-head"><h2 id="configuration-title">Server settings</h2></div>
+          <div class="doc-body">
+            <p>These are the default sections of <code>config.yml</code> for personal homes, sharing and the journal. The confirmation time applies to overwrites and confirmed deletions.</p>
+            <div class="sample"><div class="sample-head">config.yml · homes and guests</div><pre>homes:
+  default-limit: 3
+  confirm-timeout-seconds: 15
+  confirm-delete: true
+sharing:
+  enabled: true
+  max-per-home: 10
+gui:
+  enabled: true</pre></div>
+            <p>Set <code>gui.enabled</code> to <code>false</code> for chat-only lists. Turning sharing off hides shared homes and prevents visits while preserving existing shares.</p>
+            <h3>Limit homes in a world</h3>
+            <div class="sample"><div class="sample-head">config.yml · example world rules</div><pre>worlds:
+  disabled: [world_the_end]
+  block-teleport: false
+  limits:
+    world_nether: 1</pre></div>
+            <p>Use exact world folder names. This example allows one Nether home and prevents saving or moving homes into the End. Existing End homes remain reachable until you set <code>block-teleport</code> to <code>true</code>. A limit of zero prevents new homes in that world. Moving within the same world uses no extra slot.</p>
+            <h3>Update notices</h3>
+            <p>Haven checks Modrinth for compatible stable versions at startup, on reload and every six hours by default. It never installs them. In <code>update-checker</code>, set <code>interval-hours</code> from 1 to 168, set <code>notify-admins</code> to <code>false</code> for console-only alerts or set <code>enabled</code> to <code>false</code> to stop requests.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="themes" aria-labelledby="themes-title">
+          <div class="doc-head"><h2 id="themes-title">Journal themes</h2></div>
+          <div class="doc-body">
+            <p>Try <a href="#journal-demo">the preview</a> above. Hearth pairs brown glass with amber highlights, Grove uses leafy greens and Moonrise uses blues and purples. Change <code>active</code> in <code>themes.yml</code> to <code>hearth</code>, <code>grove</code> or <code>moonrise</code> and reload.</p>
+            <div class="sample"><div class="sample-head">themes.yml · select Moonrise</div><pre>active: moonrise</pre></div>
+            <h3>Make a custom preset</h3>
+            <p>Add the indented <code>orchard</code> entry under the existing <code>presets</code> key. Change the top-level <code>active</code> value to <code>orchard</code>. Keep the quotation marks around colors. Your preset inherits all other values from <code>defaults</code>.</p>
+            <div class="sample"><div class="sample-head">themes.yml · custom colors and materials</div><pre>active: orchard
+presets:
+  orchard:
+    colors:
+      accent: &quot;#FFD88E&quot;
+      leaf: &quot;#BCE29D&quot;
+    icons:
+      frame: GREEN_STAINED_GLASS_PANE
+      empty: GRAY_STAINED_GLASS_PANE</pre></div>
+            <p>Under <code>defaults.homes</code>, map a lowercase name such as <code>cottage</code> to <code>SPRUCE_LOG</code>. Haven checks the name first, then <code>defaults.worlds</code> by folder name, then the dimension. Use a material available on your server. <code>PAPER@1234</code> selects custom model data for a resource pack.</p>
+            <div class="sample"><div class="sample-head">themes.yml · default layout</div><pre>layout:
+  header: &quot;g+a+m+s+x&quot;
+  footer: &quot;l&lt;..i..&gt;l&quot;
+  columns: 7
+  minimum-rows: 3
+  center-last-row: true
+  empty-guide: true</pre></div>
+            <p>Each control row has nine slots. Use each required control once across both rows. The content can span 1–7 columns. Set a minimum of 3–6 rows including both controls.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Symbols</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>a · m · s</td><td>All, mine and shared filters.</td></tr>
+                <tr><td>x · i</td><td>Close and refresh.</td></tr>
+                <tr><td>&lt; · &gt;</td><td>Previous and next page.</td></tr>
+                <tr><td>g · +</td><td>Optional help and adjacent filter highlight.</td></tr>
+                <tr><td>l · f · .</td><td>Lantern, flower and frame decorations.</td></tr>
+              </tbody>
+            </table></div>
+            <p>Turn off <code>center-last-row</code> to align homes to the left. Turn off <code>empty-guide</code> to show a chat prompt when the player has no destinations.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="messages" aria-labelledby="messages-title">
+          <div class="doc-head"><h2 id="messages-title">Messages and colors</h2></div>
+          <div class="doc-body">
+            <p>Use <a href="https://docs.advntr.dev/minimessage/format.html">MiniMessage</a> in <code>messages.yml</code>. Haven fills in the active palette and values for each player. For example, <code>&lt;{cream}&gt;</code> sets the text color and <code>&lt;name&gt;</code> becomes the home name.</p>
+            <div class="sample"><div class="sample-head">messages.yml · shorter countdown</div><pre>teleport:
+  countdown: &quot;&lt;{cream}&gt;&lt;name&gt; · &lt;seconds&gt;s&quot;
+gui:
+  empty: &quot;&lt;{muted}&gt;Empty...&quot;
+  empty-lore: []</pre></div>
+            <p>For the progress bar include <code>&lt;filled&gt;</code> and <code>&lt;remaining&gt;</code>. Set <code>teleport.countdown</code> to <code>&quot;&quot;</code> to leave the action bar free. Keep <code>&lt;browse&gt;</code> in <code>home.set</code> for the first-save link. Customize its wording in <code>home.browse</code>.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Template</th><th>Available values</th></tr></thead>
+              <tbody>
+                <tr><td>Journal title</td><td>&lt;player&gt;</td></tr>
+                <tr><td>Filters</td><td>&lt;total&gt;</td></tr>
+                <tr><td>Journal book</td><td>&lt;count&gt;, &lt;max&gt;, &lt;shared&gt;, &lt;total&gt;, &lt;page&gt;, &lt;pages&gt;</td></tr>
+                <tr><td>Home details</td><td>&lt;name&gt;, &lt;world&gt;, &lt;x&gt;, &lt;y&gt;, &lt;z&gt;, &lt;created&gt;</td></tr>
+                <tr><td>Shared entry</td><td>&lt;owner&gt;, &lt;name&gt;</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="sounds" aria-labelledby="sounds-title">
+          <div class="doc-head"><h2 id="sounds-title">Sounds</h2></div>
+          <div class="doc-body">
+            <p>Edit the <code>sounds</code> section of <code>config.yml</code>. Set <code>enabled</code> to <code>false</code> to mute everything or use an empty <code>key</code> to mute one event.</p>
+            <div class="sample"><div class="sample-head">config.yml · journal opening sound</div><pre>sounds:
+  enabled: true
+  menu-open:
+    key: minecraft:block.note_block.harp
+    volume: 0.32
+    pitch: 1.2
+    source: player</pre></div>
+            <p>The key names a Minecraft or resource pack sound. Volume controls loudness and reach, pitch ranges from 0.5 to 2, and source chooses the player’s volume slider.</p>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Action</th><th>Events</th></tr></thead>
+              <tbody>
+                <tr><td>Journal</td><td>menu-open, menu-page, menu-filter, menu-refresh</td></tr>
+                <tr><td>Home changes</td><td>home-set, home-deleted</td></tr>
+                <tr><td>Travel</td><td>warmup-tick, teleport-success, teleport-cancelled</td></tr>
+                <tr><td>Refused action</td><td>denied</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="placeholders" aria-labelledby="placeholders-title">
+          <div class="doc-head"><h2 id="placeholders-title">PlaceholderAPI</h2></div>
+          <div class="doc-body">
+            <p>Install a compatible PlaceholderAPI build to show home information in another plugin’s scoreboard or chat. The player must be online.</p>
+            <div class="sample"><div class="sample-head">Scoreboard line</div><pre>Homes: %haven_homes_used% / %haven_homes_max%</pre></div>
+            <div class="panel"><table class="cmd-table">
+              <thead><tr><th>Placeholder</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>%haven_homes_used%</td><td>Personal homes saved.</td></tr>
+                <tr><td>%haven_homes_max%</td><td>Current limit or ∞.</td></tr>
+                <tr><td>%haven_homes_free%</td><td>Remaining home slots.</td></tr>
+                <tr><td>%haven_homes_list%</td><td>Home names. Customize the separator and empty text under placeholders in messages.yml.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="storage" aria-labelledby="storage-title">
+          <div class="doc-head"><h2 id="storage-title">Storage and upgrades</h2></div>
+          <div class="doc-body">
+            <p>Each player has one file at <code>plugins/Haven/homes/&lt;uuid&gt;.yml</code>. The UUID is a unique player identifier. Stop the server before editing or restoring these files. Back up the whole Haven directory before upgrading.</p>
+            <p>Haven writes saves in the background. A normal shutdown waits up to <code>storage.shutdown-timeout-seconds</code> (10 seconds by default). A hard crash can lose changes still waiting to reach disk.</p>
+            <p>On upgrade, Haven backs up <code>config.yml</code> and <code>messages.yml</code> in <code>plugins/Haven/backups/</code> before merging new defaults. Check the console for removed options. Keep a separate backup of your home files.</p>
+            <p>The second home file format adds guests and received shares. Older files upgrade when saved. To downgrade, restore the matching older backup.</p>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <div class="doc-head"><h2 id="troubleshooting-title">Troubleshooting</h2></div>
+          <div class="doc-body">
+            <details><summary>Why does /homes show chat?</summary>
+            <p>Check <code>gui.enabled</code> and the <code>haven.gui</code> permission. The explicit <code>/homes list</code> command always uses chat.</p>
+            </details>
+            <details><summary>Why can I teleport instantly?</summary>
+            <p>Test as a regular player. Operators normally have <code>haven.bypass.warmup</code> and <code>haven.bypass.cooldown</code>. Check the configured seconds too.</p>
+            </details>
+            <details><summary>Why did a shared trip stop?</summary>
+            <p>Ask the owner whether the home moved, changed names or lost your share. Open <code>/homes</code> again and try the current entry.</p>
+            </details>
+            <details><summary>Why is a world missing?</summary>
+            <p>Haven saves world folder names. Check that the original world is loaded under its saved name. Renaming the folder can leave the home pointing to a missing world.</p>
+            </details>
+            <details><summary>Why was a player unable to join?</summary>
+            <p>Check the server log for a home loading error. Stop the server, back up the affected file and inspect it before restoring a known good copy. Haven refuses unsafe loads to protect player data.</p>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
       </div>
     </div>
-
   </main>
 
   <footer class="site-footer">

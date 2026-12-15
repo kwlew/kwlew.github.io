@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://kwlew.dev/plugins/haven.html</loc>
-    <lastmod>2026-06-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -32,7 +32,12 @@
   </url>
   <url>
     <loc>https://kwlew.dev/docs/haven.html</loc>
-    <lastmod>2026-06-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kwlew.dev/docs/haven-commands.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>

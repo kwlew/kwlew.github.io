@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search Haven 1.3.0 commands by task or permission. See examples for saving, moving, sharing and managing homes." />
+  <meta property="og:type"             content="website" />
+  <meta property="og:url"              content="https://kwlew.dev/docs/haven-commands.html" />
+  <link rel="canonical" href="https://kwlew.dev/docs/haven-commands.html" />
+  <meta property="og:title"            content="Haven commands &bull; kwlew.dev" />
+  <meta property="og:description"      content="Search Haven 1.3.0 commands by task or permission. See examples for saving, moving, sharing and managing homes." />
+  <meta property="og:image"            content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="twitter:card"            content="summary_large_image" />
+  <meta name="twitter:title"           content="Haven commands • kwlew.dev" />
+  <meta name="twitter:description"     content="Search Haven 1.3.0 commands by task or permission. See examples for saving, moving, sharing and managing homes." />
+  <meta name="twitter:image"           content="https://kwlew.dev/assets/images/og-image.png?v=2" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <title>Haven commands &bull; kwlew.dev</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=37">
+  <link rel="stylesheet" href="/assets/css/kgui.css?v=2">
+  <link rel="stylesheet" href="/assets/css/haven.css?v=1">
+  <script defer src="/assets/js/kgui.js?v=3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particles-bg" aria-hidden="true"></canvas>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="wrap topbar-inner">
+      <a href="/" class="brand vt-brand">KWLEW<span>.DEV</span></a>
+
+      <div class="nav">
+        <a href="/#work" class="nav-item" aria-current="page">Work</a>
+        <a href="/#record" class="nav-item">Record</a>
+        <a href="/#live" class="nav-item">Live</a>
+        <a href="/#contact" class="nav-item">Contact</a>
+      </div>
+
+      <div class="topbar-meta">
+        <a class="availability" href="/#contact"><span class="led ok" aria-hidden="true"></span>Available</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap page" id="main">
+
+    <section class="page-hero page-hero--solo" aria-label="Introduction">
+      <div>
+        <p class="kicker"><a href="/docs/haven.html">Haven Docs</a> / 1.3.0</p>
+        <h1 class="page-title page-title--name">Command reference</h1>
+        <p class="hero-sub">Find a task, open its example and replace the names with your own. New to Haven? <a href="/docs/haven.html#start">Save your first home</a>.</p>
+      </div>
+    </section>
+    <div class="doc">
+      <nav id="contents" class="doc-nav" aria-label="Contents">
+        <span class="doc-nav-title">Contents</span>
+        <ol>
+          <li><a href="#travel">Save and visit</a></li>
+          <li><a href="#edit">Manage homes</a></li>
+          <li><a href="#guests">Share with friends</a></li>
+          <li><a href="#help">Journal and help</a></li>
+          <li><a href="#admin">Server administration</a></li>
+          <li><a href="/docs/haven.html">← Back to the guide</a></li>
+        </ol>
+      </nav>
+      <div class="doc-main">
+        <div class="lookup" data-empty="No matches. Try move, guest or reload." hidden>
+          <label for="query">Search by command, permission or task</label>
+          <div><input type="search" id="query" placeholder="Try /movehome, haven.share or delete" autocomplete="off"><button type="button">Clear</button></div>
+          <output for="query" aria-live="polite"></output>
+        </div>
+        <details class="reading-key">
+          <summary>How to read a command</summary>
+          <p>Replace <code>&lt;name&gt;</code> with a required value. Square brackets mean optional. Leave the brackets out when typing. For example, <code>/sethome [name]</code> accepts both <code>/sethome</code> and <code>/sethome cottage</code>.</p>
+        </details>
+        <section class="doc-section" id="travel" aria-labelledby="travel-title">
+          <div class="doc-head"><h2 id="travel-title">Save and visit</h2></div>
+          <div class="doc-body">
+            <details class="method" id="sethome">
+              <summary><span>Save the spot where you stand</span><code>/sethome [name]</code></summary>
+            <p>Stand on a safe block and face the direction you want to see when you return. Omit the name to save <code>home</code>. If the name already exists, repeat the command within 15 seconds by default to replace it. Check your position before confirming.</p>
+              <p>Permission · <code>haven.sethome</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/sethome cottage</pre></div>
+              <a href="#sethome">Link to this command</a>
+            </details>
+            <details class="method" id="home">
+              <summary><span>Return to a personal or shared home</span><code>/home [name]</code></summary>
+            <p>Without a name, Haven looks for <code>home</code>, then a single personal home. If there are several choices, click one in the list. For a shared home use <code>/home Alex:cottage</code>. Stay still during the countdown.</p>
+              <p>Permission · <code>haven.home</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/home cottage</pre></div>
+              <a href="#home">Link to this command</a>
+            </details>
+            <details class="method" id="homes">
+              <summary><span>Open your journal or use the chat list</span><code>/homes [list]</code></summary>
+            <p>Run <code>/homes</code> or its alias <code>/listhomes</code> to open the journal. It needs <code>haven.gui</code> and the enabled menu. Add <code>list</code> to see destinations in chat, grouped by world. Click a name to travel.</p>
+              <p>Permission · <code>haven.homes</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/homes list</pre></div>
+              <a href="#homes">Link to this command</a>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="edit" aria-labelledby="edit-title">
+          <div class="doc-head"><h2 id="edit-title">Manage homes</h2></div>
+          <div class="doc-body">
+            <details class="method" id="movehome">
+              <summary><span>Move an existing home here</span><code>/movehome &lt;name&gt;</code></summary>
+            <p>Stand at the new location first. This moves the home immediately and keeps its guests. A typo cannot create a new home. Moving into another world still respects its limits. Anyone travelling to the old spot must try again.</p>
+              <p>Permission · <code>haven.sethome</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/movehome cottage</pre></div>
+              <a href="#movehome">Link to this command</a>
+            </details>
+            <details class="method" id="renamehome">
+              <summary><span>Give a home a new name</span><code>/renamehome &lt;old&gt; &lt;new&gt;</code></summary>
+            <p>Use an unused name. The location and guest list stay the same. Guests should now use <code>/home Alex:cabin</code> if Alex owns the home.</p>
+              <p>Permission · <code>haven.renamehome</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/renamehome cottage cabin</pre></div>
+              <a href="#renamehome">Link to this command</a>
+            </details>
+            <details class="method" id="delhome">
+              <summary><span>Delete a personal home</span><code>/delhome &lt;name&gt;</code></summary>
+            <p>Check the name before repeating the command to confirm. Servers can disable confirmation. The alias is <code>/removehome</code>. Deletion removes guest access. The reply contains the old coordinates in case you need to rebuild the entry.</p>
+              <p>Permission · <code>haven.delhome</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/delhome cabin</pre></div>
+              <a href="#delhome">Link to this command</a>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="guests" aria-labelledby="guests-title">
+          <div class="doc-head"><h2 id="guests-title">Share with friends</h2></div>
+          <div class="doc-body">
+            <details class="method" id="sharehome">
+              <summary><span>Invite a guest or check the guest list</span><code>/sharehome &lt;home&gt; [player]</code></summary>
+            <p>Sam must have joined this server before. Sam can now visit even while you are offline. Leave out the player name to see who has access. The default maximum is ten guests per home.</p>
+              <p>Permission · <code>haven.share</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/sharehome cottage Sam</pre></div>
+              <a href="#sharehome">Link to this command</a>
+            </details>
+            <details class="method" id="unsharehome">
+              <summary><span>Revoke one guest’s access</span><code>/unsharehome &lt;home&gt; &lt;player&gt;</code></summary>
+            <p>Sam loses access immediately, including any pending trip to this home. Other guests keep their access. This does not move someone who already arrived.</p>
+              <p>Permission · <code>haven.share</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/unsharehome cottage Sam</pre></div>
+              <a href="#unsharehome">Link to this command</a>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="help" aria-labelledby="help-title">
+          <div class="doc-head"><h2 id="help-title">Journal and help</h2></div>
+          <div class="doc-body">
+            <details class="method" id="haven">
+              <summary><span>Open Haven</span><code>/haven</code></summary>
+            <p>Opens the home journal with <code>haven.gui</code> when the menu is enabled. Otherwise you see the help list.</p>
+              <p>Permission · Everyone</p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven</pre></div>
+              <a href="#haven">Link to this command</a>
+            </details>
+            <details class="method" id="haven-help">
+              <summary><span>Find commands you can use</span><code>/haven help</code></summary>
+            <p>The list follows your permissions. Click an entry to put the command into chat, then add any missing names before sending it.</p>
+              <p>Permission · Everyone</p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven help</pre></div>
+              <a href="#haven-help">Link to this command</a>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+        <section class="doc-section" id="admin" aria-labelledby="admin-title">
+          <div class="doc-head"><h2 id="admin-title">Server administration</h2></div>
+          <div class="doc-body">
+            <details class="method" id="haven-version">
+              <summary><span>Check the installed build</span><code>/haven version</code></summary>
+            <p>Displays the Haven version, the server version and the available update status. Include this information when reporting a problem.</p>
+              <p>Permission · <code>haven.admin.version</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven version</pre></div>
+              <a href="#haven-version">Link to this command</a>
+            </details>
+            <details class="method" id="haven-reload">
+              <summary><span>Apply settings without restarting</span><code>/haven reload</code></summary>
+            <p>Save your changes to <code>config.yml</code>, <code>messages.yml</code> or <code>themes.yml</code> first. Check the console for warnings. Restart the server when replacing the plugin JAR.</p>
+              <p>Permission · <code>haven.admin.reload</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven reload</pre></div>
+              <a href="#haven-reload">Link to this command</a>
+            </details>
+            <details class="method" id="haven-homes">
+              <summary><span>Inspect a player’s saved homes</span><code>/haven homes &lt;player&gt;</code></summary>
+            <p>Look up a player who has joined before, even if they are offline. Check the spelling of the home before visiting or deleting it.</p>
+              <p>Permission · <code>haven.admin.homes</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven homes Alex</pre></div>
+              <a href="#haven-homes">Link to this command</a>
+            </details>
+            <details class="method" id="haven-tp">
+              <summary><span>Visit a player’s home as an administrator</span><code>/haven tp &lt;player&gt; &lt;home&gt;</code></summary>
+            <p>This moves you to the player’s home. It skips warmup and cooldown. The usual safe landing check applies in survival when enabled. The owner can be offline.</p>
+              <p>Permission · <code>haven.admin.tp</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven tp Alex cottage</pre></div>
+              <a href="#haven-tp">Link to this command</a>
+            </details>
+            <details class="method" id="haven-delhome">
+              <summary><span>Remove a home as an administrator</span><code>/haven delhome &lt;player&gt; &lt;home&gt;</code></summary>
+            <p>This immediately deletes the home, even for an offline owner. Verify the name with <code>/haven homes Alex</code> first. The reply records the world and coordinates. Trips to that home are cancelled.</p>
+              <p>Permission · <code>haven.admin.delhome</code></p>
+            <div class="sample"><div class="sample-head">In chat</div><pre>/haven delhome Alex cottage</pre></div>
+              <a href="#haven-delhome">Link to this command</a>
+            </details>
+          </div>
+          <a class="contents-link" href="#contents">Back to contents ↑</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-left">
+      <span>&copy; 2026 kwlew.dev</span>
+      <span>Fortaleza, BR</span>
+    </div>
+    <div class="site-footer-left">
+      <span><a href="/">Home</a></span>
+      <span><a href="/achievements.html">Record</a></span>
+      <span><a href="https://github.com/kwlew/kwlew.github.io" target="_blank" rel="noopener noreferrer">Source &#8599;</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/particles.js?v=5"></script>
+</body>
+</html>

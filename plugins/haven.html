@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Haven: a homes plugin for Paper 1.18.2 to 26.3 with named homes, per-rank limits, a cancellable teleport warmup, and crash-safe per-player storage." />
+  <meta name="description" content="Haven: a homes plugin for Paper 1.17.1 to 26.3 with named homes, per-rank limits, a cancellable teleport warmup, and crash-safe per-player storage." />
   <meta property="og:type"             content="website" />
   <meta property="og:url"              content="https://kwlew.dev/plugins/haven.html" />
   <link rel="canonical" href="https://kwlew.dev/plugins/haven.html" />
@@ -48,13 +48,12 @@
     <!-- ===== HERO ===== -->
     <section class="page-hero" aria-label="Introduction">
       <div>
-        <p class="kicker">Minecraft plugin / Paper 1.18.2 to 26.3</p>
+        <p class="kicker">Minecraft plugin / Paper 1.17.1 to 26.3</p>
         <h1 class="page-title page-title--name vt-haven">Haven</h1>
         <p class="hero-lead">A homes plugin with a warmup that <em>cancels when you move.</em></p>
         <p class="hero-sub">
-          Named homes, per-rank limits, and a teleport warmup that stops the moment a player
-          moves or takes damage. Every player's homes are saved to their own file, written
-          so that a crash can never cut one short.
+          Save a cottage, share it with a friend and travel from a themed home journal.
+          Haven checks the landing spot and cancels a guest’s trip if the home moves.
         </p>
         <div class="hero-actions">
           <a class="btn" href="/docs/haven.html">
@@ -72,7 +71,7 @@
         <div class="score-row award" data-stat-row><span>Latest release</span><b><a data-stat="release" target="_blank" rel="noopener noreferrer">--</a></b></div>
         <div class="score-row" data-stat-row><span>Last push</span><b data-stat="pushed">--</b></div>
         <div class="score-row" data-stat-row><span>GitHub stars</span><b data-stat="stars">--</b></div>
-        <div class="score-row"><span>Runs on</span><b>Paper 1.18.2+</b></div>
+        <div class="score-row"><span>Runs on</span><b>Paper 1.17.1+</b></div>
       </aside>
     </section>
 
@@ -81,12 +80,20 @@
       <div class="ch-head">
         <h2 class="ch-title" id="features-title">Features</h2>
         <span class="ch-rule" aria-hidden="true"></span>
-        <span class="ch-meta">8 in the box</span>
+        <span class="ch-meta">10 features</span>
       </div>
       <dl class="spec">
         <div class="spec-row">
           <dt>Named homes</dt>
           <dd>Saved with <code>/sethome [name]</code> and listed by world with <code>/homes</code>.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Home journal</dt>
+          <dd>Browse personal and shared homes in three customizable themes powered by <a href="/docs/kgui.html">kGUI</a>.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Guest access</dt>
+          <dd>Invite individual players to a home and revoke access at any time.</dd>
         </div>
         <div class="spec-row">
           <dt>Per-rank limits</dt>
@@ -102,7 +109,7 @@
         </div>
         <div class="spec-row">
           <dt>Overwrites</dt>
-          <dd>Replacing a home asks for confirmation, so one is never overwritten by accident.</dd>
+          <dd>Repeat <code>/sethome</code> to confirm a replacement or use <code>/movehome</code> to move immediately.</dd>
         </div>
         <div class="spec-row">
           <dt>Messages and sounds</dt>
@@ -132,7 +139,7 @@
             <tr><th>Paper</th><th>Java</th></tr>
           </thead>
           <tbody>
-            <tr><td>1.18.2 to 1.19</td><td>17</td></tr>
+            <tr><td>1.17.1 to 1.19</td><td>17</td></tr>
             <tr><td>1.20 to 1.21.11</td><td>21</td></tr>
             <tr><td>26.1 to 26.3</td><td>25</td></tr>
           </tbody>
@@ -145,7 +152,7 @@
       <div class="ch-head">
         <h2 class="ch-title" id="commands-title">Commands</h2>
         <span class="ch-rule" aria-hidden="true"></span>
-        <span class="ch-meta">5 commands</span>
+        <span class="ch-meta">6 examples</span>
       </div>
       <div class="panel">
         <table class="cmd-table">
@@ -155,14 +162,15 @@
           <tbody>
             <tr><td>/sethome [name]</td><td>Save a home at your location. Defaults to <code>home</code>.</td></tr>
             <tr><td>/home [name]</td><td>Teleport to a home.</td></tr>
-            <tr><td>/delhome &lt;name&gt;</td><td>Delete a home and show its coordinates.</td></tr>
-            <tr><td>/homes</td><td>List your homes, grouped by world. Click a name to teleport.</td></tr>
-            <tr><td>/haven reload</td><td>Reload <code>config.yml</code> and <code>messages.yml</code>.</td></tr>
+            <tr><td>/movehome &lt;name&gt;</td><td>Move a home to your current location, keeping its guests.</td></tr>
+            <tr><td>/sharehome &lt;home&gt; [player]</td><td>Invite a friend or view the guest list.</td></tr>
+            <tr><td>/homes</td><td>Open the home journal. Use <code>/homes list</code> for chat.</td></tr>
+            <tr><td>/haven reload</td><td>Reload settings, messages and themes.</td></tr>
           </tbody>
         </table>
       </div>
-      <a class="text-link page-more" href="/docs/haven.html">
-        <span>Permissions, configuration and placeholders</span>
+      <a class="text-link page-more" href="/docs/haven-commands.html">
+        <span>Search all 15 commands</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
       </a>
     </section>
