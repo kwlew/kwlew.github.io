@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-07T13:02:12.542Z",
+  "generatedAt": "2026-12-16T02:20:47.168Z",
   "user": "kwlew",
-  "repoCount": 16,
-  "linesAdded": 167701,
-  "linesDeleted": 26900,
+  "repoCount": 17,
+  "linesAdded": 174522,
+  "linesDeleted": 29322,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 23462,
-      "deleted": 10171
+      "added": 27499,
+      "deleted": 12178
     },
     {
       "name": "Haven",
@@ -26,14 +26,14 @@
       "deleted": 5065
     },
     {
+      "name": "PIDEasy-Improved",
+      "added": 4771,
+      "deleted": 1542
+    },
+    {
       "name": "TD-Idle-bot",
       "added": 4030,
       "deleted": 978
-    },
-    {
-      "name": "PIDEasy-Improved",
-      "added": 3742,
-      "deleted": 1260
     },
     {
       "name": "kCombatLog",
@@ -49,6 +49,11 @@
       "name": "BetterRTP",
       "added": 2261,
       "deleted": 125
+    },
+    {
+      "name": "kGUI",
+      "added": 1755,
+      "deleted": 133
     },
     {
       "name": "Pyper",
@@ -89,11 +94,11 @@
   "languages": [
     {
       "name": "Java",
-      "bytes": 674458
+      "bytes": 708333
     },
     {
       "name": "JavaScript",
-      "bytes": 317357
+      "bytes": 313357
     },
     {
       "name": "TypeScript",
@@ -101,15 +106,15 @@
     },
     {
       "name": "C++",
-      "bytes": 128700
+      "bytes": 157745
     },
     {
       "name": "HTML",
-      "bytes": 112826
+      "bytes": 114586
     },
     {
       "name": "CSS",
-      "bytes": 83232
+      "bytes": 84510
     },
     {
       "name": "Python",
