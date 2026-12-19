@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T12:46:18.359Z",
+  "generatedAt": "2026-12-19T12:08:53.162Z",
   "user": "kwlew",
-  "repoCount": 17,
-  "linesAdded": 174565,
-  "linesDeleted": 29360,
+  "repoCount": 18,
+  "linesAdded": 174572,
+  "linesDeleted": 29367,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 27542,
-      "deleted": 12216
+      "added": 27549,
+      "deleted": 12223
     },
     {
       "name": "Haven",
@@ -87,6 +87,11 @@
     },
     {
       "name": "conduit",
+      "added": 0,
+      "deleted": 0
+    },
+    {
+      "name": "learn-git.github.io",
       "added": 0,
       "deleted": 0
     }
