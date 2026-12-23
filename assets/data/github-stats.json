@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T15:22:32.113Z",
+  "generatedAt": "2026-12-23T13:50:20.046Z",
   "user": "kwlew",
-  "repoCount": 18,
-  "linesAdded": 174602,
-  "linesDeleted": 29392,
+  "repoCount": 19,
+  "linesAdded": 181746,
+  "linesDeleted": 31244,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,13 +12,13 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 27579,
-      "deleted": 12248
+      "added": 27590,
+      "deleted": 12259
     },
     {
       "name": "Haven",
-      "added": 18394,
-      "deleted": 7955
+      "added": 23675,
+      "deleted": 9743
     },
     {
       "name": "kMoney",
@@ -49,6 +49,11 @@
       "name": "BetterRTP",
       "added": 2261,
       "deleted": 125
+    },
+    {
+      "name": "Playtime",
+      "added": 1852,
+      "deleted": 53
     },
     {
       "name": "kGUI",
@@ -99,7 +104,7 @@
   "languages": [
     {
       "name": "Java",
-      "bytes": 708333
+      "bytes": 811825
     },
     {
       "name": "JavaScript",
@@ -123,7 +128,7 @@
     },
     {
       "name": "Python",
-      "bytes": 26537
+      "bytes": 26599
     },
     {
       "name": "Lua",
