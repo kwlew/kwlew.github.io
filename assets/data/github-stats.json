@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T13:50:20.046Z",
+  "generatedAt": "2026-12-24T13:54:38.035Z",
   "user": "kwlew",
   "repoCount": 19,
-  "linesAdded": 181746,
-  "linesDeleted": 31244,
+  "linesAdded": 183955,
+  "linesDeleted": 31616,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 27590,
-      "deleted": 12259
+      "added": 28353,
+      "deleted": 12512
     },
     {
       "name": "Haven",
@@ -41,6 +41,11 @@
       "deleted": 141
     },
     {
+      "name": "kGUI",
+      "added": 3201,
+      "deleted": 252
+    },
+    {
       "name": "Raylib-GAME",
       "added": 2530,
       "deleted": 904
@@ -54,11 +59,6 @@
       "name": "Playtime",
       "added": 1852,
       "deleted": 53
-    },
-    {
-      "name": "kGUI",
-      "added": 1755,
-      "deleted": 133
     },
     {
       "name": "Pyper",
@@ -104,11 +104,11 @@
   "languages": [
     {
       "name": "Java",
-      "bytes": 811825
+      "bytes": 848034
     },
     {
       "name": "JavaScript",
-      "bytes": 313357
+      "bytes": 313346
     },
     {
       "name": "TypeScript",
@@ -120,7 +120,7 @@
     },
     {
       "name": "HTML",
-      "bytes": 114586
+      "bytes": 114784
     },
     {
       "name": "CSS",
