@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css?v=37">
   <link rel="stylesheet" href="/assets/css/kgui.css">
-  <script defer src="/assets/js/kgui.js"></script>
+  <script defer src="/assets/js/kgui.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,9 +81,9 @@
                 ".*******.",
                 ".*******.",
                 "&lt;.......&gt;")
-        .bind('&lt;', Button.previous(Items.named(Material.ARROW, text("Previous"))))
-        .bind('&gt;', Button.next(Items.named(Material.ARROW, text("Next"))))
-        .content(32, index -&gt; Button.of(Items.named(Material.PAPER, text("Ticket " + (index + 1))))
+        .bind('&lt;', Button.previous(Items.icon(Material.ARROW, text("Previous"))))
+        .bind('&gt;', Button.next(Items.icon(Material.ARROW, text("Next"))))
+        .content(32, index -&gt; Button.of(Items.icon(Material.PAPER, text("Ticket " + (index + 1))))
                 .onClick(click -&gt; click.player().sendMessage(
                         text("Slot " + click.slot() + " / index " + index))))
         .build();</pre>
@@ -94,15 +94,17 @@
     <section class="section" aria-labelledby="start-title">
       <div class="ch-head"><h2 class="ch-title" id="start-title">Use kGUI in your plugin</h2></div>
       <dl class="spec">
-        <div class="spec-row"><dt><a href="/docs/kgui.html#install">Install 1.0.0</a></dt>
-          <dd>Bundle <code>dev.kwlew:kgui:1.0.0</code> with Gradle or Maven. Server owners install a single plugin JAR.</dd></div>
+        <div class="spec-row"><dt><a href="/docs/kgui.html#install">Install 1.1.0</a></dt>
+          <dd>Bundle <code>dev.kwlew:kgui:1.1.0</code> with Gradle or Maven. Server owners install a single plugin JAR.</dd></div>
         <div class="spec-row"><dt><a href="/docs/kgui.html#first">Build a menu</a></dt>
           <dd>Register a command that shows the player’s coordinates. Refresh the compass with one click.</dd></div>
+        <div class="spec-row"><dt><a href="/docs/kgui.html#upgrade">Upgrade from 1.0.0</a></dt>
+          <dd>Existing code keeps working. See what’s new and which methods to replace.</dd></div>
         <div class="spec-row"><dt><a href="/docs/kgui.html#examples">Try four lessons</a></dt>
           <dd>Follow the counter, palette, catalog and file browser examples from setup to shutdown.</dd></div>
         <div class="spec-row"><dt><a href="/docs/kgui-api.html">Find a function</a></dt>
           <dd>Search by task or method name for inputs, return values and examples.</dd></div>
-        <div class="spec-row"><dt><a href="https://javadoc.io/doc/dev.kwlew/kgui/1.0.0">Javadoc ↗</a></dt>
+        <div class="spec-row"><dt><a href="https://javadoc.io/doc/dev.kwlew/kgui/1.1.0">Javadoc ↗</a></dt>
           <dd>Look up signatures for KGui, Menu, Button, Items and Session in the Java API.</dd></div>
       </dl>
     </section>

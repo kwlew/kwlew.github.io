@@ -72,7 +72,7 @@ if (picker) {
     const edge = slot < 9 || slot >= 18 || slot % 9 === 0 || slot % 9 === 8;
     document.querySelector('#slot-hint').textContent =
       `Row ${Math.floor(slot / 9) + 1}, column ${slot % 9 + 1}. ` +
-      (edge ? 'Place the compass before border() to keep this edge slot.' : 'The barrier stays in slot 22.');
+      (edge ? 'border() leaves this edge slot to the compass.' : 'The barrier stays in slot 22.');
   }
   for (let i = 0; i < 27; i++) {
     const cell = document.createElement('button');
