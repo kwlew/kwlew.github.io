@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T13:48:19.798Z",
+  "generatedAt": "2026-12-26T13:04:04.642Z",
   "user": "kwlew",
   "repoCount": 19,
-  "linesAdded": 183970,
-  "linesDeleted": 31631,
+  "linesAdded": 184274,
+  "linesDeleted": 31775,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 28368,
-      "deleted": 12527
+      "added": 28375,
+      "deleted": 12534
     },
     {
       "name": "Haven",
@@ -57,8 +57,8 @@
     },
     {
       "name": "Playtime",
-      "added": 1852,
-      "deleted": 53
+      "added": 2149,
+      "deleted": 190
     },
     {
       "name": "Pyper",
@@ -104,7 +104,7 @@
   "languages": [
     {
       "name": "Java",
-      "bytes": 848034
+      "bytes": 853680
     },
     {
       "name": "JavaScript",
