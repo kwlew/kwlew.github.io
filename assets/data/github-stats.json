@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T13:04:04.642Z",
+  "generatedAt": "2026-12-27T13:18:00.009Z",
   "user": "kwlew",
-  "repoCount": 19,
-  "linesAdded": 184274,
-  "linesDeleted": 31775,
+  "repoCount": 21,
+  "linesAdded": 184306,
+  "linesDeleted": 31790,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 28375,
-      "deleted": 12534
+      "added": 28390,
+      "deleted": 12549
     },
     {
       "name": "Haven",
@@ -91,12 +91,22 @@
       "deleted": 55
     },
     {
+      "name": "Assembly",
+      "added": 17,
+      "deleted": 0
+    },
+    {
       "name": "conduit",
       "added": 0,
       "deleted": 0
     },
     {
       "name": "learn-git.github.io",
+      "added": 0,
+      "deleted": 0
+    },
+    {
+      "name": "rust-htop",
       "added": 0,
       "deleted": 0
     }
@@ -153,6 +163,10 @@
     {
       "name": "Shell",
       "bytes": 689
+    },
+    {
+      "name": "Assembly",
+      "bytes": 207
     }
   ]
 }
