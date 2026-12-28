@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T13:18:00.009Z",
+  "generatedAt": "2026-12-28T16:41:14.364Z",
   "user": "kwlew",
   "repoCount": 21,
-  "linesAdded": 184306,
-  "linesDeleted": 31790,
+  "linesAdded": 187057,
+  "linesDeleted": 32209,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 28390,
-      "deleted": 12549
+      "added": 28412,
+      "deleted": 12557
     },
     {
       "name": "Haven",
@@ -44,6 +44,11 @@
       "name": "kGUI",
       "added": 3201,
       "deleted": 252
+    },
+    {
+      "name": "rust-htop",
+      "added": 2729,
+      "deleted": 411
     },
     {
       "name": "Raylib-GAME",
@@ -104,11 +109,6 @@
       "name": "learn-git.github.io",
       "added": 0,
       "deleted": 0
-    },
-    {
-      "name": "rust-htop",
-      "added": 0,
-      "deleted": 0
     }
   ],
   "languages": [
@@ -149,6 +149,10 @@
       "bytes": 4430
     },
     {
+      "name": "Rust",
+      "bytes": 3313
+    },
+    {
       "name": "GLSL",
       "bytes": 1660
     },
@@ -167,6 +171,10 @@
     {
       "name": "Assembly",
       "bytes": 207
+    },
+    {
+      "name": "RenderScript",
+      "bytes": 13
     }
   ]
 }
