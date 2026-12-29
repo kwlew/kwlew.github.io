@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T16:41:14.364Z",
+  "generatedAt": "2026-12-29T15:01:59.166Z",
   "user": "kwlew",
   "repoCount": 21,
-  "linesAdded": 187057,
-  "linesDeleted": 32209,
+  "linesAdded": 188670,
+  "linesDeleted": 32400,
   "repos": [
     {
       "name": "LOVE2D-Studio",
@@ -12,8 +12,8 @@
     },
     {
       "name": "kwlew.github.io",
-      "added": 28412,
-      "deleted": 12557
+      "added": 28432,
+      "deleted": 12569
     },
     {
       "name": "Haven",
@@ -31,6 +31,11 @@
       "deleted": 1542
     },
     {
+      "name": "rust-htop",
+      "added": 4322,
+      "deleted": 590
+    },
+    {
       "name": "TD-Idle-bot",
       "added": 4030,
       "deleted": 978
@@ -44,11 +49,6 @@
       "name": "kGUI",
       "added": 3201,
       "deleted": 252
-    },
-    {
-      "name": "rust-htop",
-      "added": 2729,
-      "deleted": 411
     },
     {
       "name": "Raylib-GAME",
@@ -137,6 +137,10 @@
       "bytes": 84510
     },
     {
+      "name": "Rust",
+      "bytes": 46716
+    },
+    {
       "name": "Python",
       "bytes": 26599
     },
@@ -147,10 +151,6 @@
     {
       "name": "CMake",
       "bytes": 4430
-    },
-    {
-      "name": "Rust",
-      "bytes": 3313
     },
     {
       "name": "GLSL",
@@ -171,10 +171,6 @@
     {
       "name": "Assembly",
       "bytes": 207
-    },
-    {
-      "name": "RenderScript",
-      "bytes": 13
     }
   ]
 }
